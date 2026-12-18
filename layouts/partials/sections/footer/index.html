@@ -1,0 +1,31 @@
+<footer>
+    <!-- Recent blog posts -->
+    {{- partial "sections/footer/recentBlogPosts.html" . -}}
+
+    <!-- Social Icons -->
+    {{- partial "sections/footer/socialNetwork.html" . -}}
+
+    <!-- Copyright -->
+    {{- partial "sections/footer/copyright.html" . -}}
+</footer>
+
+<button id="backToTop" type="button" aria-label='{{ if eq .Site.Language.Lang "fr" }}Remonter en haut{{ else }}Back to top{{ end }}'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+</button>
+
+<script>
+    (function () {
+        var btn = document.getElementById('backToTop');
+        if (!btn) return;
+        var update = function () {
+            btn.classList.toggle('show', window.scrollY > 480);
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+        btn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+</script>

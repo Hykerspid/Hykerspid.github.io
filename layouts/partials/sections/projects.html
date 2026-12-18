@@ -1,0 +1,32 @@
+{{ if .Site.Params.projects.enable | default false }}
+{{- $projects := .Site.Language.Params.projects | default .Site.Params.projects -}}
+{{- $items := $projects.items | default .Site.Params.projects.items -}}
+<section id="projects" class="py-5">
+    <div class="container">
+        <h3 class="text-center">{{ $projects.title | default .Site.Params.projects.title | default (i18n "projects") }}</h3>
+        {{ with $projects.intro }}
+        <p class="section-intro text-center">{{ . }}</p>
+        {{ end }}
+        <div class="row justify-content-center px-3 px-md-5 pt-4">
+            {{ range $items }}
+            <div class="col-md-6 my-3">
+                <div class="card project-card h-100">
+                    <div class="card-body p-4 d-flex flex-column">
+                        {{ with .icon }}
+                        <div class="project-icon"><i class="{{ . }}" aria-hidden="true"></i></div>
+                        {{ end }}
+                        <h5 class="card-title">{{ .title }}</h5>
+                        <p class="card-text">{{ .content }}</p>
+                        {{ with .badges }}
+                        <div class="project-tags mt-auto">
+                            {{ range . }}<span class="badge">{{ . }}</span>{{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

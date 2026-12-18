@@ -1,0 +1,366 @@
+/* ============================================================
+   v2 — identité visuelle & finitions
+   (complète le thème hugo-profile sans le modifier)
+   ============================================================ */
+
+:root {
+    --v2-border: rgba(100, 116, 139, 0.18);
+    --v2-shadow: rgba(15, 23, 42, 0.07);
+    --v2-shadow-hover: rgba(15, 23, 42, 0.12);
+}
+
+.dark {
+    --v2-border: rgba(148, 163, 184, 0.18);
+    --v2-shadow: rgba(0, 0, 0, 0.35);
+    --v2-shadow-hover: rgba(0, 0, 0, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+/* ---------- Titres de section ---------- */
+
+#about h3,
+#education .container > h3,
+#projects h3,
+#contact h3 {
+    position: relative;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem) !important;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-color) !important;
+    opacity: 0.95 !important;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.4rem;
+}
+
+#about h3::after,
+#education .container > h3::after,
+#projects h3::after,
+#contact h3::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--primary-color);
+}
+
+.section-intro {
+    color: var(--text-secondary-color) !important;
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* ---------- Hero ---------- */
+
+#hero {
+    min-height: auto;
+    line-height: 1.6;
+    padding-top: 1rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+#hero .subtitle {
+    display: inline-block;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary-color) !important;
+    opacity: 1 !important;
+    margin-bottom: 0.2rem;
+}
+
+#hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem) !important;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+}
+
+#hero .hero-role {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    font-weight: 500;
+    color: var(--text-secondary-color) !important;
+    opacity: 1 !important;
+}
+
+#hero .hero-content {
+    margin-top: 1rem !important;
+    max-width: 620px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-color) !important;
+    opacity: 0.88 !important;
+}
+
+#hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.8rem;
+    min-height: 2.75rem;
+}
+
+#hero .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.4rem !important;
+    border-radius: 999px !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease,
+        background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#hero .hero-btn-primary {
+    background-color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+}
+
+#hero .hero-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    color: #ffffff !important;
+}
+
+#hero .hero-btn-outline {
+    background-color: transparent !important;
+    border: 1px solid var(--text-secondary-color) !important;
+    color: var(--text-color) !important;
+}
+
+#hero .hero-btn-outline:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+#hero .hero-social {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.25rem;
+}
+
+#hero .hero-actions a.btn.social-icon {
+    margin-top: 0 !important;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--v2-border) !important;
+    border-radius: 50% !important;
+    color: var(--text-secondary-color) !important;
+    background-color: transparent !important;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#hero .hero-actions a.btn.social-icon:hover {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    background-color: transparent !important;
+    opacity: 1 !important;
+}
+
+#hero .image img {
+    border-radius: 20px;
+    border: 4px solid var(--secondary-color);
+    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#hero .image.animate img:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.2);
+    filter: none;
+}
+
+.dark #hero .hero-btn-primary {
+    color: #0b1220 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.dark #hero .hero-btn-primary:hover {
+    color: #0b1220 !important;
+}
+
+.dark #hero .image img {
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- À propos ---------- */
+
+#about .content {
+    font-size: 1.04rem;
+    font-weight: 400;
+    line-height: 1.85 !important;
+    opacity: 0.92 !important;
+}
+
+/* ---------- Parcours & Formation ---------- */
+
+#education .card {
+    border-radius: 18px !important;
+    border: 1px solid var(--v2-border) !important;
+    box-shadow: 0 6px 24px var(--v2-shadow) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+#education .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 14px 36px var(--v2-shadow-hover) !important;
+}
+
+/* ---------- Projets ---------- */
+
+#projects {
+    padding-top: 2.5rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.project-card {
+    border-radius: 18px;
+    background-color: var(--secondary-color) !important;
+    border: 1px solid var(--v2-border) !important;
+    box-shadow: 0 6px 24px var(--v2-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 16px 38px var(--v2-shadow-hover);
+}
+
+.project-card .card-body {
+    background-color: transparent !important;
+}
+
+.project-card .project-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 0.9rem;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.1);
+    background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+.project-card .card-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+    color: var(--text-color) !important;
+}
+
+.project-card .card-text {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    color: var(--text-secondary-color) !important;
+    opacity: 0.95;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.project-tags .badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.42em 0.7em;
+    border-radius: 999px;
+    background-color: rgba(37, 99, 235, 0.1) !important;
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent) !important;
+    color: var(--primary-color) !important;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 22%, transparent);
+}
+
+/* ---------- Contact ---------- */
+
+#contact .btn {
+    border-radius: 999px !important;
+    padding: 0.65rem 1.5rem !important;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease !important;
+}
+
+#contact .btn:hover {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    transform: translateY(-1px);
+}
+
+.dark #contact .btn:hover {
+    color: #0b1220 !important;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    padding-top: 1rem;
+}
+
+/* ---------- Bouton retour en haut ---------- */
+
+#backToTop {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 99;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--v2-border);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    box-shadow: 0 8px 24px var(--v2-shadow-hover);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+}
+
+#backToTop.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}

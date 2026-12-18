@@ -1,0 +1,54 @@
+{{ if .Site.Params.hero.enable | default false }}
+{{- $hero := .Site.Language.Params.hero | default .Site.Params.hero -}}
+{{- $image := .Site.Params.hero.image -}}
+{{- $buttons := $hero.buttons | default .Site.Params.hero.buttons -}}
+<section id="hero" class="py-5 align-middle">
+    <div class="container px-3 px-sm-5 px-md-5 px-lg-5 pt-lg-3">
+        <div class="row align-items-center">
+            <div class="col-sm-12 col-md-12 col-lg-7 content {{ if .Site.Params.animate }}animate{{ end }}" id="primary-font">
+                <span class="subtitle">
+                    {{ $hero.intro }}
+                </span>
+                <h1>
+                    {{ $hero.title }}
+                </h1>
+                {{ with $hero.subtitle }}
+                <p class="hero-role">{{ . }}</p>
+                {{ end }}
+                <p class="hero-content">
+                    {{ $hero.content | markdownify }}
+                </p>
+                <div class="hero-actions">
+                    {{ range $buttons }}
+                    <a href="{{ .url }}"
+                        class="btn hero-btn {{ if eq .style "primary" }}hero-btn-primary{{ else }}hero-btn-outline{{ end }}"
+                        {{ if hasPrefix .url "http" }}target="_blank"{{ end }}>
+                        {{ .name }}
+                    </a>
+                    {{ end }}
+                    {{ if $hero.button.enable }}
+                    <a href="{{ $hero.button.url }}" class="btn hero-btn hero-btn-primary"
+                        {{ if $hero.button.download }}download{{ end }}
+                        {{ if and $hero.button.newPage (not (hasPrefix $hero.button.url "#")) }}target="_blank"{{ end }}>
+                        {{ $hero.button.name | default .Site.Params.hero.button.name }}
+                    </a>
+                    {{ end }}
+                    <span class="hero-social">
+                        {{- partial "sections/hero/social.html" . -}}
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-lg-5">
+                <div class="row justify-content-center">
+                    <div class="col-sm-12 col-md-9 pt-5 image {{ if .Site.Params.animate }}animate{{ end }} px-5 px-md-5 px-lg-0 text-center">
+                        <img src="{{ $image }}"
+                            class="img-thumbnail mx-auto{{ if .Site.Params.hero.roundImage }} rounded-circle{{ end }}"
+                            alt="{{ .Site.Params.title }} profile image"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

@@ -26,8 +26,15 @@ languages:
       hero:
         intro: "Hi, I'm"
         title: "Steven Gurtner"
-        subtitle: ""
+        subtitle: "Master's in Digital Forensic Science · UNIL"
         content: "Welcome to my website. This is where I centralize my journey, projects, and thoughts as I evolve both professionally and personally."
+        buttons:
+          - name: "Get in touch"
+            url: "#contact"
+            style: "primary"
+          - name: "My background"
+            url: "#education"
+            style: "outline"
         button:
           enable: false
       about:
@@ -37,6 +44,34 @@ languages:
           My name is Steven Gurtner and I am currently studying forensic science in Switzerland. Having discovered a vast field during my bachelor's degree and having an interest in IT, I decided to specialize in digital investigations. 
 
           At the same time, I cultivate my curiosity through various personal projects, such as developing this website. The goal is not necessarily immediate usefulness, but rather the process of learning and applying the project. Each achievement always brings me more knowledge and experience, which for me is a concrete way to progress independently, combining discovery and efficiency.
+      projects:
+        enable: true
+        title: "Projects"
+        intro: "A few personal projects — learning by doing, with concrete applications."
+        items:
+          - title: "Sale listings visualisation tool"
+            content: "A visualisation tool for sale listings, designed to support decision-making."
+            icon: "fa-solid fa-chart-line"
+            badges:
+              - "Python"
+          - title: "Encrypted laptop ↔ cloud sync"
+            content: "File synchronisation between my laptop and the cloud, encrypted and automated with a Bash script."
+            icon: "fa-solid fa-cloud-arrow-up"
+            badges:
+              - "Bash"
+              - "Encryption"
+          - title: "Unlocking a locked Windows machine"
+            content: "Recovering files from a Windows machine by bypassing Windows Hello lock with a USB boot."
+            icon: "fa-solid fa-usb"
+            badges:
+              - "Windows"
+              - "Forensics"
+          - title: "Full disk encryption"
+            content: "Full disk encryption of a laptop with VeraCrypt to keep it secure."
+            icon: "fa-solid fa-lock"
+            badges:
+              - "VeraCrypt"
+              - "Security"
       education:
         enable: true
         title: "Career & Education" 
@@ -70,8 +105,6 @@ languages:
 
               In the third year, I wrote a Bachelor thesis titled "Cloud forensic: state of the art". In this work, I explore what an investigation in a cloud environment entails, its technical and legal implications, before dedicating a section to AWS to detail the means that can be exploited in a real-world situation.
       experience:
-        enable: false
-      projects:
         enable: false
       achievements:
         enable: false
@@ -134,9 +167,10 @@ Menus:
 
 params:
   title: "S.Gurtner"
-  description: Steven Gurtner website
+  description: "Steven Gurtner — sciences criminelles, enquêtes numériques, parcours et projets personnels."
   # staticPath: ""  # The path to serve the static files from
   favicon: "/fav.png"
+  customCSS: true
 
   # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
   # serving both, only the css, or only the js files through the CDN. Any other value will make so that CDN is not used.
@@ -166,23 +200,23 @@ params:
 
   # color preference
   # When using hex codes for colors, quotations must be used along with the # sign
-  # color:
-  #   textColor: "#343a40"
-  #   secondaryTextColor: "#6c757d"
-  #   textLinkColor: "#007bff"
-  #   backgroundColor: "#eaedf0"
-  #   secondaryBackgroundColor: "#64ffda1a"
-  #   primaryColor: "#007bff"
-  #   secondaryColor: "#f8f9fa"
+  color:
+    textColor: "#1f2937"
+    secondaryTextColor: "#64748b"
+    textLinkColor: "#2563eb"
+    backgroundColor: "#f4f5f7"
+    secondaryBackgroundColor: "#e9eef7"
+    primaryColor: "#2563eb"
+    secondaryColor: "#ffffff"
 
-  #   darkmode:
-  #     textColor: "#e4e6eb"
-  #     secondaryTextColor: "#b0b3b8"
-  #     textLinkColor: "#ffffff"
-  #     backgroundColor: "#18191a"
-  #     secondaryBackgroundColor: "#212529"
-  #     primaryColor: "#ffffff"
-  #     secondaryColor: "#212529"
+    darkmode:
+      textColor: "#e5e7eb"
+      secondaryTextColor: "#94a3b8"
+      textLinkColor: "#7cb3ff"
+      backgroundColor: "#0f141c"
+      secondaryBackgroundColor: "#1c2432"
+      primaryColor: "#7cb3ff"
+      secondaryColor: "#171f2b"
 
   # If you want to customize the menu, you can change it here
   navbar:
@@ -201,7 +235,7 @@ params:
       disableAbout: false
       disableExperience: true
       disableEducation: true
-      disableProjects: true
+      disableProjects: false
       disableAchievements: true
       disableContact: false
 
@@ -210,12 +244,23 @@ params:
     enable: true
     intro: "Salut, c'est"
     title: "Steven Gurtner"
-    subtitle: ""
+    subtitle: "Master en science forensique numérique · UNIL"
     content: "Bienvenue sur mon site. C’est ici que je centralise mon parcours, mes projets et mes réflexions au fil de mon évolution professionnelle et personnelle."
     image: /images/moi.png
     bottomImage:
-      enable: true
+      enable: false
     # roundImage: true # Make hero image circular | default false
+    buttons:
+      - name: "Me contacter"
+        url: "#contact"
+        style: "primary"
+      - name: "Mon parcours"
+        url: "#education"
+        style: "outline"
+    socialLinks:
+      fontAwesomeIcons:
+        - icon: "fa-brands fa-github"
+          url: "https://github.com/Hykerspid"
     button:
       enable: false
       name: "Resume"
@@ -395,53 +440,36 @@ params:
 
   # projects
   projects:
-    enable: false
-    # title: "Custom Name"
+    enable: true
+    title: "Projets"
+    intro: "Quelques réalisations personnelles, entre apprentissage et applications concrètes."
     items:
-      - title: Hugo Profile
-        content: A highly customizable and mobile first Hugo template for personal portfolio and blog.
-        image: /images/projects/profile.png
-        featured:
-          name: Demo
-          link: https://hugo-profile.netlify.app
+      - title: "Outil de visualisation d'annonces de vente"
+        content: "Un outil de visualisation d'articles de vente, dans une perspective d'aide à la prise de décision."
+        icon: "fa-solid fa-chart-line"
         badges:
-          - "Hugo"
-          - "Bootstrap"
-          - "Javascript"
-        links:
-          - icon: fa fa-envelope
-            url: mailto:?subject=Hugo%20Profile%20Template&body=Check%20it%20out:%20https%3a%2f%2fhugo-profile.netlify.app%2fblog%2fmarkdown-syntax%2f
-          - icon: fab fa-github
-            url: https://github.com/gurusabarish/hugo-profile
-          - icon: fab fa-twitter
-            url: https://twitter.com/intent/tweet?text=Check+it+out:&url=https%3A%2F%2Fgithub.com%2Fgurusabarish%2Fhugo-profile
+          - "Python"
 
-      - title: Image Converter
-        content: A web app to convert image to pdf, png to jpg, png to jpg and png to webp without database using django.
-        image: /images/projects/converter.jpg
-        featured:
-          name: Demo
-          link: https://django-converter.herokuapp.com
+      - title: "Synchronisation chiffrée portable ↔ cloud"
+        content: "Une synchronisation de fichiers entre mon portable et le cloud, chiffrée et automatisée par un script Bash."
+        icon: "fa-solid fa-cloud-arrow-up"
         badges:
-          - "Django"
-          - "Bootstrap"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/gurusabarish/converter
+          - "Bash"
+          - "Chiffrement"
 
-      - title: Hugo Profile V2
-        content: A clean and simple Hugo template for personal portfolio and blog.
-        image: /images/projects/profile2.jpg
-        featured:
-          name: Demo V2
-          link: https://hugo-profile-2.netlify.app
+      - title: "Accès à un Windows verrouillé"
+        content: "Récupération de fichiers sur une machine Windows par contournement du verrouillage Windows Hello à l'aide d'un démarrage sur clé USB."
+        icon: "fa-solid fa-usb"
         badges:
-          - "Hugo"
-          - "Bootstrap"
-          - "Javascript"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/gurusabarish/HugoProfileV2
+          - "Windows"
+          - "Forensic"
+
+      - title: "Chiffrement intégral d'un disque"
+        content: "Chiffrement intégral du disque d'un portable avec VeraCrypt afin de le sécuriser."
+        icon: "fa-solid fa-lock"
+        badges:
+          - "VeraCrypt"
+          - "Sécurité"
 
   #Contact
   contact:
@@ -465,6 +493,7 @@ params:
       enable: false
       disableFeaturedImage: false
     socialNetworks:
+      github: "https://github.com/Hykerspid"
       linkedin: 
 
 
