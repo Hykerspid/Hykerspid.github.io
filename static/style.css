@@ -150,7 +150,6 @@ section[id] {
 #hero .hero-social {
     display: inline-flex;
     align-items: center;
-    margin-left: 0.25rem;
 }
 
 #hero .hero-actions a.btn.social-icon {
