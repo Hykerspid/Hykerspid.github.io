@@ -33,9 +33,13 @@
                         {{ $hero.button.name | default .Site.Params.hero.button.name }}
                     </a>
                     {{ end }}
+                    {{ with .Site.Params.hero.socialLinks }}
+                    {{ if or .fontAwesomeIcons .customIcons }}
                     <span class="hero-social">
-                        {{- partial "sections/hero/social.html" . -}}
+                        {{- partial "sections/hero/social.html" $ -}}
                     </span>
+                    {{ end }}
+                    {{ end }}
                 </div>
             </div>
             <div class="col-sm-12 col-md-12 col-lg-5">

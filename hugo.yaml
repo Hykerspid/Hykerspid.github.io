@@ -44,34 +44,6 @@ languages:
           My name is Steven Gurtner and I am currently studying forensic science in Switzerland. Having discovered a vast field during my bachelor's degree and having an interest in IT, I decided to specialize in digital investigations. 
 
           At the same time, I cultivate my curiosity through various personal projects, such as developing this website. The goal is not necessarily immediate usefulness, but rather the process of learning and applying the project. Each achievement always brings me more knowledge and experience, which for me is a concrete way to progress independently, combining discovery and efficiency.
-      projects:
-        enable: true
-        title: "Projects"
-        intro: "A few personal projects — learning by doing, with concrete applications."
-        items:
-          - title: "Sale listings visualisation tool"
-            content: "A visualisation tool for sale listings, designed to support decision-making."
-            icon: "fa-solid fa-chart-line"
-            badges:
-              - "Python"
-          - title: "Encrypted laptop ↔ cloud sync"
-            content: "File synchronisation between my laptop and the cloud, encrypted and automated with a Bash script."
-            icon: "fa-solid fa-cloud-arrow-up"
-            badges:
-              - "Bash"
-              - "Encryption"
-          - title: "Unlocking a locked Windows machine"
-            content: "Recovering files from a Windows machine by bypassing Windows Hello lock with a USB boot."
-            icon: "fa-solid fa-usb"
-            badges:
-              - "Windows"
-              - "Forensics"
-          - title: "Full disk encryption"
-            content: "Full disk encryption of a laptop with VeraCrypt to keep it secure."
-            icon: "fa-solid fa-lock"
-            badges:
-              - "VeraCrypt"
-              - "Security"
       education:
         enable: true
         title: "Career & Education" 
@@ -235,7 +207,7 @@ params:
       disableAbout: false
       disableExperience: true
       disableEducation: true
-      disableProjects: false
+      disableProjects: true
       disableAchievements: true
       disableContact: false
 
@@ -257,10 +229,6 @@ params:
       - name: "Mon parcours"
         url: "#education"
         style: "outline"
-    socialLinks:
-      fontAwesomeIcons:
-        - icon: "fa-brands fa-github"
-          url: "https://github.com/Hykerspid"
     button:
       enable: false
       name: "Resume"
@@ -438,39 +406,6 @@ params:
         content: Contributed to a open source project.
         url: https://example.com
 
-  # projects
-  projects:
-    enable: true
-    title: "Projets"
-    intro: "Quelques réalisations personnelles, entre apprentissage et applications concrètes."
-    items:
-      - title: "Outil de visualisation d'annonces de vente"
-        content: "Un outil de visualisation d'articles de vente, dans une perspective d'aide à la prise de décision."
-        icon: "fa-solid fa-chart-line"
-        badges:
-          - "Python"
-
-      - title: "Synchronisation chiffrée portable ↔ cloud"
-        content: "Une synchronisation de fichiers entre mon portable et le cloud, chiffrée et automatisée par un script Bash."
-        icon: "fa-solid fa-cloud-arrow-up"
-        badges:
-          - "Bash"
-          - "Chiffrement"
-
-      - title: "Accès à un Windows verrouillé"
-        content: "Récupération de fichiers sur une machine Windows par contournement du verrouillage Windows Hello à l'aide d'un démarrage sur clé USB."
-        icon: "fa-solid fa-usb"
-        badges:
-          - "Windows"
-          - "Forensic"
-
-      - title: "Chiffrement intégral d'un disque"
-        content: "Chiffrement intégral du disque d'un portable avec VeraCrypt afin de le sécuriser."
-        icon: "fa-solid fa-lock"
-        badges:
-          - "VeraCrypt"
-          - "Sécurité"
-
   #Contact
   contact:
     enable: true
@@ -493,7 +428,6 @@ params:
       enable: false
       disableFeaturedImage: false
     socialNetworks:
-      github: "https://github.com/Hykerspid"
       linkedin: 
 
 
