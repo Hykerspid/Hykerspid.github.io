@@ -111,6 +111,7 @@ section[id] {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    margin-top: 0 !important;
     padding: 0.62rem 1.4rem !important;
     border-radius: 999px !important;
     font-size: 0.95rem;
