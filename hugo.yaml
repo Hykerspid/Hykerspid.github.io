@@ -93,7 +93,7 @@ languages:
       contact:
         enable: true
         title: "Contact"
-        content: "Feel free to reach out via email"
+        content: "Feel free to reach out :"
         btnName: "Write to contact@sgurtner.ch"
         btnLink: mailto:contact@sgurtner.ch
 
@@ -226,8 +226,8 @@ params:
     enable: true
     intro: "Salut, c'est"
     title: "Steven Gurtner"
-    subtitle: "Master en science forensique numérique · UNIL"
-    content: "Bienvenue sur mon site. C’est ici que je centralise mon parcours, mes projets et mes réflexions au fil de mon évolution professionnelle et personnelle."
+    subtitle: "Master en science forensique orientation numérique"
+    content: "Bienvenue sur mon site. Vous y trouverez mon parcours et quelques projets."
     image: /images/moi.png
     bottomImage:
       enable: false
@@ -424,7 +424,7 @@ params:
   contact:
     enable: true
     title: "Contact"
-    content: "N'hésitez pas à me contacter par email :"
+    content: "N'hésitez pas à me contacter :"
     btnName: "Écrire à contact@sgurtner.ch"
     btnLink: mailto:contact@sgurtner.ch
     # formspree:

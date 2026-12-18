@@ -1,18 +1,18 @@
 ---
-title: Test1
+title: Article 2
 date: 2026-12-18
 description: Article de test
 tags:
-  - Markdown
-  - test
+  - Test
 toc: false
 ---
 
-# La page blanche
+# Titre
 ---
 
+Corps du texte.
 
-Cela peut être le premier d'une longue série ou un test isolé
+## Sous-titre
 
 ```
 touch new-article.html
