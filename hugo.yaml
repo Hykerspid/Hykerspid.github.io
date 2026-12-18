@@ -228,7 +228,6 @@ params:
   about:
     enable: true
     title: "À propos"
-    image: "/images/selfie2.png"
     content: |-
       Je m'appelle Steven Gurtner et je suis actuellement en études dans le domaine des sciences criminelles en Suisse. Ayant découvert un vaste domaine en bachelor et ayant un attrait pour le domaine informatique, j'ai décidé de me spécialiser dans le domaine des enquêtes dans le numérique. 
 
