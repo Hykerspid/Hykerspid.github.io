@@ -239,6 +239,10 @@ params:
       - name: "Mon parcours"
         url: "#education"
         style: "outline"
+    socialLinks:
+      fontAwesomeIcons:
+        - icon: "fa-brands fa-linkedin"
+          url: "https://www.linkedin.com/in/steven-gurtner/"
     button:
       enable: false
       name: "Resume"
