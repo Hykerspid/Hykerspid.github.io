@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificateur MSc science forensique — UNIL/ESC</title>
+<style>
+:root{
+  --bg:#faf9f7;--card:#fff;--line:#e5e1d9;--ink:#191817;--muted:#6b665e;--accent:#4338ca;
+  --m1:#4338ca;--m2:#0f766e;--m3:#b45309;--m4:#9f1239;
+  --ok:#15803d;--mb:#b45309;--no:#8d8679;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);
+  font:14px/1.45 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 22px 70px}
+h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.eyebrow{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+header.top{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+
+/* ---- objectif ---- */
+
+/* ---- stats ---- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.sc .k{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sc .v{font-size:19px;font-weight:640;margin-top:2px;font-variant-numeric:tabular-nums}
+.sc .v small{font-size:11.5px;color:var(--muted);font-weight:400}
+.sc .h{font-size:10.5px;color:var(--muted);margin-top:2px;min-height:14px}
+.sc.ok{border-left:3px solid var(--ok)}
+.sc.no{border-left:3px solid #c2410c}
+.sc.na{border-left:3px solid #d6d1c7}
+.bar2{height:4px;background:#efeae1;border-radius:2px;margin-top:7px;overflow:hidden;display:flex}
+.bar2 i{display:block;height:100%;transition:width .2s}
+.bar2 i.sure{background:var(--ok)}
+.bar2 i.maybe{background:var(--mb);opacity:.5}
+.sc.ok .bar2 i.sure{background:var(--ok)}
+.sc.no .bar2 i.sure{background:#c2410c}
+.sc .k{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chk{color:var(--ok);font-weight:700;font-size:11px}
+.ovr{font-size:10.5px;font-weight:600;color:var(--ok);margin-left:3px}
+.sc.no .ovr{color:#c2410c}
+.sc.ok{border-left:3px solid var(--ok);background:linear-gradient(180deg,#f4faf6,#fff 55%)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(21,128,61,0)}40%{box-shadow:0 0 0 4px rgba(21,128,61,.18)}}
+#stats.celebrate .sc{animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both,glow 1.2s ease-out both}
+#stats.celebrate .sc:nth-child(2){animation-delay:.05s}
+#stats.celebrate .sc:nth-child(3){animation-delay:.10s}
+#stats.celebrate .sc:nth-child(4){animation-delay:.15s}
+#stats.celebrate .sc:nth-child(5){animation-delay:.20s}
+
+
+/* ---- layout ---- */
+.cols{display:grid;grid-template-columns:376px 1fr;gap:18px;align-items:start}
+@media (max-width:1080px){.cols{grid-template-columns:1fr}}
+.cols.nopick{grid-template-columns:1fr}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel>.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 13px;border-bottom:1px solid var(--line);background:var(--card);z-index:5}
+.panel>.hd h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+.hint{font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+.pbtn{font:inherit;font-size:11.5px;padding:6px 11px;border:1px solid #d8d2c6;border-radius:8px;
+  background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pbtn:hover{border-color:#b9b1a4;background:#fdfcfa}
+.pbtn.sm{padding:3px 7px;font-size:11px}
+
+/* ---- picker ---- */
+.sb{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid #f0ece5;background:#fdfcfa}
+.sb input{flex:1;min-width:0;font:inherit;font-size:12px;padding:5px 8px;border:1px solid #ddd7cc;border-radius:7px;
+  background:#fff;outline:none;color:var(--ink)}
+.sb input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(67,56,202,.10)}
+.sb input::placeholder{color:#b0a99d}
+.sb select.mini{max-width:none;background:#fff;padding:4px 5px;font-size:11px;font-weight:600}
+.qclear{border:none;background:none;cursor:pointer;color:#8d8679;font-size:15px;padding:0 3px;line-height:1}
+.qclear:hover{color:var(--ink)}
+.picker{max-height:calc(100vh - 290px);overflow:auto}
+.nohit{padding:14px 13px;font-size:12px;color:#8d8679}
+.grp{padding:9px 13px 8px;border-top:1px solid #f0ece5}
+.grp:first-child{border-top:none}
+.grp>.gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.grp>.gh span:first-child{font-size:10.5px;letter-spacing:.04em;color:#7a7367;font-weight:650}
+.grp>.gh .tot{font-size:10px;color:#a8a196;font-variant-numeric:tabular-nums}
+.grp>.gd{font-size:10px;color:#a8a196;margin-bottom:6px;line-height:1.35}
+.row{padding:5px 0;border-top:1px dashed #f4f0ea}
+.row:first-of-type{border-top:none}
+.l1{display:flex;gap:6px;align-items:flex-start}
+.l1 .nm{flex:1;font-size:12.3px;line-height:1.28}
+.l3{display:flex;gap:5px;margin-top:3px;flex-wrap:wrap;align-items:center;font-size:10px;color:#8a8378}
+.ec{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+.rk{display:flex;gap:2px;flex-shrink:0}
+.rk button{width:22px;height:20px;border-radius:5px;border:1px solid #ddd7cc;background:#fdfcfa;
+  font:12px/1 ui-sans-serif,sans-serif;cursor:pointer;color:#8a8378;padding:0;transition:.1s}
+.rk button:hover{border-color:#b9b1a4;color:#6b665e}
+.rk button.on.a{background:var(--ok);border-color:var(--ok);color:#fff}
+.rk button.on.b{background:var(--mb);border-color:var(--mb);color:#fff}
+.rk button.on.c{background:#8d8679;border-color:#8d8679;color:#fff}
+.row.r-a .nm{font-weight:600}
+.nm[data-ren]{cursor:text}
+.nm[data-ren]:hover{text-decoration:underline dotted #c1b9ab;text-underline-offset:2px}
+.renin{flex:1;min-width:0;font:inherit;font-size:12px;padding:1px 5px;border:1px solid var(--accent);border-radius:4px;outline:none;background:#fff;color:var(--ink)}
+.info{color:#b3ab9f;font-size:10px;cursor:help}
+.row.r-b .nm{color:#8a5a12}
+.row.r-c{opacity:.55}
+.row.r-c .nm{text-decoration:line-through;text-decoration-color:#c9c2b6}
+select.mini{font:inherit;font-size:10.5px;padding:2px 4px;border:1px solid #ddd7cc;border-radius:5px;
+  background:#f6f2ea;color:#4a453d;cursor:pointer;line-height:1.2;max-width:132px;font-weight:600}
+.donebadge{font-size:9px;background:#e8f0ea;color:#3f6b4f;border-radius:3px;padding:0 4px;font-weight:600}
+
+/* ---- barre : onglets + vues ---- */
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;background:#efeae1;border:1px solid var(--line);border-radius:9px;padding:2px}
+.tabs button{font:inherit;font-size:12px;padding:6px 12px;border-radius:7px;border:none;background:transparent;
+  color:#6b665e;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.tabs button .n{font-size:10px;color:#a8a196;margin-left:5px;font-weight:400}
+.vswitch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+.vswitch button{font:inherit;font-size:11.5px;padding:6px 11px;border:none;background:#f6f2ea;color:var(--muted);cursor:pointer}
+.vswitch button+button{border-left:1px solid var(--line)}
+.vswitch button.on{background:var(--ink);color:#fff}
+
+/* ---- calendrier ---- */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal-head{display:grid;grid-template-columns:56px repeat(5,1fr);border-bottom:1px solid var(--line);background:#fdfcfa}
+.cal-head div{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);padding:8px 4px;text-align:center}
+.cal-body{display:grid;grid-template-columns:56px repeat(5,1fr);height:580px;position:relative;background:
+  repeating-linear-gradient(to bottom,#f5f1ea 0 1px,transparent 1px 58px)}
+.col{position:relative;border-left:1px solid #f2eee7}
+.tick{position:absolute;left:0;width:50px;text-align:right;font-size:9.5px;color:#8d8679;
+  transform:translateY(-5px);font-variant-numeric:tabular-nums}
+.blk{position:absolute;border-radius:6px;padding:5px 6px;overflow:hidden;font-size:10.5px;line-height:1.2;
+  border-left:3px solid #999;background:#f4f4f4;color:var(--ink);transition:.1s}
+.blk b{display:block;font-size:10.5px;font-weight:600;line-height:1.15;max-height:2.4em;overflow:hidden;word-break:break-word}
+.blk span{display:block;color:#7b756c;font-size:9px;font-variant-numeric:tabular-nums;margin-top:1px}
+.blk em{display:block;color:#9a938a;font-size:8.6px;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk.m1{border-color:var(--m1);background:#eceafe}
+.blk.m2{border-color:var(--m2);background:#e3f3ef}
+.blk.m3{border-color:var(--m3);background:#fcf0df}
+.blk.hatch{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 3px,transparent 3px 7px)}
+.blk.mb{border-left-style:dashed}
+.blk.cf{box-shadow:inset 0 0 0 1.5px #f0a9a9}
+.tagc{position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#dc2626}
+.tagc.soft{background:#d97706}
+.calgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.calgrid.narrow{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.calgrid,.calgrid.narrow{grid-template-columns:1fr}}
+.minical{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.minical h3{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  margin:0;padding:7px 9px;border-bottom:1px solid var(--line);background:#fdfcfa;display:flex;justify-content:space-between;font-weight:600}
+.minical h3 b{font-weight:650;color:var(--ink)}
+.minical .cal-head{grid-template-columns:26px repeat(5,1fr)}
+.minical .cal-head div{font-size:8.5px;padding:4px 1px;letter-spacing:0}
+.minical .cal-body{grid-template-columns:26px repeat(5,1fr);height:300px;background:repeating-linear-gradient(to bottom,#f5f1ea 0 1px,transparent 1px 60px)}
+.minical .tick{width:24px;font-size:7.5px}
+.minical .blk{padding:2px;border-left-width:2px;border-radius:3px}
+.minical .blk b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:7.4px;line-height:1.12;letter-spacing:-.15px;word-break:normal;overflow-wrap:normal;max-height:none;white-space:normal}
+.minical .blk span,.minical .blk em{display:none}
+.minical .tagc{width:4px;height:4px;top:2px;right:2px}
+
+/* ---- conflits ---- */
+.conf{margin-top:14px}
+.conf .item{display:grid;grid-template-columns:auto 1fr;gap:9px;padding:8px 13px;border-top:1px solid #f4f0ea;
+  font-size:11.8px;align-items:baseline}
+.conf .item:first-of-type{border-top:none}
+.alts{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.altline{font-size:10.5px;color:#6b665e;line-height:1.6}
+.altline.none{color:#a8a196}
+.altlab{font-weight:600;color:#4a453d}
+.altline.none .altlab{color:#8d8679}
+.altbtn{font:inherit;font-size:10.5px;padding:1px 6px;border:1px solid #d8d2c6;border-radius:6px;background:#fdfcfa;
+  color:var(--ink);cursor:pointer;margin:1px 2px 1px 0;display:inline-flex;align-items:baseline;gap:4px}
+.altbtn:hover{border-color:var(--accent);color:var(--accent)}
+.altbtn i{font-style:normal;color:#8d8679;font-size:9.5px}
+.altbtn:hover i{color:var(--accent)}
+.altmore{font-size:10px;color:#a8a196;margin-left:3px}
+.altopt{margin-left:auto;font-size:10.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.altopt input{margin:0;cursor:pointer;accent-color:var(--accent)}
+.tag{font-size:9.5px;background:#fee2e2;color:#991b1b;padding:1.5px 6px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag.soft{background:#fef3c7;color:#92400e}
+.empty{padding:13px;font-size:12px;color:#15803d}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:10px;align-items:center}
+
+/* ---- récaps ---- */
+.secttl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 0 8px}
+.secttl span{text-transform:none;letter-spacing:0;font-weight:400;color:#a8a196}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.tl{grid-template-columns:repeat(2,1fr)}}
+.tl .c2{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column}
+.tl h3{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 7px}
+.mitem,.tl .it{font-size:11px;padding:4px 0;border-top:1px dashed #f0ece5;display:flex;justify-content:space-between;gap:6px}
+.mitem:first-of-type,.tl .it:first-of-type{border-top:none}
+.mitem.mb,.tl .it.mb{color:#8a5a12}
+.mitem small,.tl .it small{color:#a8a196;font-size:9.5px;white-space:nowrap;padding-top:1px}
+.mtot,.tl .tot{margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px;font-weight:650;
+  display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.subtot{font-size:9.8px;color:#a8a196;font-weight:400;margin-top:2px}
+
+details.notes{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details.notes summary{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;font-weight:600}
+details.notes p,details.notes li{font-size:12.2px;color:#4a453d;line-height:1.55}
+details.notes ul{padding-left:18px}
+details.notes code{background:#f4f0e9;padding:1px 4px;border-radius:3px;font-size:11px}
+/* ---- en-tête / orientation ---- */
+.brand{display:flex;align-items:center;gap:11px}
+header.top{display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:start}
+header.top>.brand{grid-column:1;grid-row:1}
+header.top>.unilogo{grid-column:2;grid-row:1;justify-self:end;height:26px;width:auto;display:block;margin-top:2px}
+header.top>.sub{grid-column:1/-1;grid-row:2}
+header.top>.orirow{grid-column:1/-1;grid-row:3}
+.foot{margin:20px 0 10px;padding-top:11px;border-top:1px solid var(--line);font-size:10.5px;color:#8d8679;line-height:1.55}
+.foot b{color:#6b6559;font-weight:600}
+.bsep{width:1px;height:26px;background:var(--line);flex:none}
+.brand>.eyebrow{margin:0}
+.orirow{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.olbl{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.oriseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f6f2ea}
+.oriseg button{font:inherit;font-size:11.5px;padding:6px 12px;border:none;background:transparent;color:var(--muted);cursor:pointer}
+.oriseg button+button{border-left:1px solid var(--line)}
+.oriseg button:hover{color:var(--ink)}
+.oriseg button.on{background:var(--ink);color:#fff;font-weight:600}
+#resetBtn{margin-left:auto}
+.wn{color:#b45309;font-size:10px;cursor:help;font-weight:600}
+.chk{color:var(--ok);font-weight:700;font-size:11px}
+
+/* ---- impression ---- */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .picker,.tabs,.vswitch,.pbtn,.sb,#pickPanel,.bar,details.notes,.orirow,.modal{display:none!important}
+  .cols{display:block}
+  header.top{border:none;margin-bottom:6px;padding-bottom:0}
+  h1{font-size:16px}.sub{display:none}
+  .stats{grid-template-columns:repeat(5,1fr);gap:6px}
+  .calgrid,.calgrid.narrow{grid-template-columns:repeat(2,1fr)!important;gap:6px}
+  .minical{break-inside:avoid}
+  .minical .cal-body{height:200px}
+  .minical .blk b{font-size:7.4px}
+  .tl{grid-template-columns:repeat(4,1fr);gap:6px}
+  .tl .c2{break-inside:avoid}
+}
+
+/* ---- fenêtre d’accueil ---- */
+.modal{position:fixed;inset:0;background:rgba(28,26,23,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50}
+.modal.hide{display:none}
+.mbox{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px 24px 16px;box-shadow:0 18px 50px rgba(0,0,0,.24);border:1px solid var(--line)}
+.mbox h2{font-size:15.5px;margin:0 0 5px;letter-spacing:.01em}
+.mintro{font-size:12px;color:#6b6559;margin:0 0 14px}
+.msteps{margin:0 0 12px;padding-left:19px;font-size:12.5px;line-height:1.62;color:#3d3933}
+.msteps li{margin-bottom:9px}
+.msteps b{font-weight:650;color:#191817}
+.msteps i{font-style:normal;font-weight:600;color:#4a453d}
+.mnote{font-size:12px;color:#8d8679;margin:0 0 15px;line-height:1.5}
+.mnote code{background:#f4f0e9;padding:1px 4px;border-radius:3px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.mfoot label{font-size:11.5px;color:#6b6559;display:flex;align-items:center;gap:6px;cursor:pointer}
+#mClose{background:var(--ink);color:#fff;border-color:var(--ink);padding:7px 16px;font-weight:600}
+#mClose:hover{background:#000}
+#helpBtn{margin-left:auto;padding:5px 9px}
+#resetBtn{margin-left:6px}
+
+/* ---- choix de l’orientation ---- */
+.oriseg.need{border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.13)}
+.choose{padding:26px 18px;text-align:center}
+.choose p{margin:0 0 12px;font-size:12.5px;color:#4a453d}
+.choose .cbtns{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.choose .cbtns button{padding:8px 16px;font-size:12px}
+.choose .chint{font-size:10.5px;color:#a8a196;line-height:1.5;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="eyebrow">École des sciences criminelles · Université de Lausanne</div>
+      <h1>Planificateur de master en science forensique</h1>
+    </div>
+  </div>
+  <svg class="unilogo" viewBox="0 0 659.7 223.6" role="img" aria-label="Université de Lausanne"><path fill="#191817" d="M632.5,223.6c7.8,0,14.3-2.5,19.5-7.6,5.1-5,7.7-11.5,7.7-19.3s-2.6-14.3-7.7-19.3-11.6-7.6-19.5-7.6-14.1,2.5-19.2,7.6c-5.1,5-7.7,11.5-7.7,19.3s2.6,14.3,7.7,19.3,11.5,7.6,19.2,7.6M527.3,50.2v169.8h47.9V0h-59.9c-8,0-12,3.9-12,11.8v9.7c0,7,3.2,11.6,9.7,13.8l4.3,1.3c6.7,2,10,6.6,10,13.6M429.2,47.9h47.9V0h-47.9v47.9ZM429.2,120.4v99.6h47.9V69.9h-59.9c-8,0-12,4-12,12v9.7c0,7,3.2,11.5,9.7,13.6l4.6,1.3c6.5,2.4,9.7,7,9.7,13.8M239.2,120.4v99.6h47.9v-90.1c0-7.3,2-13.1,5.9-17.4,3.9-4.3,9.3-6.4,16.1-6.4s12.2,2.1,16.1,6.4c3.9,4.3,5.9,10.1,5.9,17.4v90.1h47.9v-96.8c0-17.6-4.6-31.5-14-41.9-9.3-10.3-21.8-15.5-37.5-15.5s-19.1,2.3-26.6,6.8c-7.5,4.5-13.5,11.1-17.9,19.6v-22.3h-55.8c-8,0-12,4-12,12v9.7c0,7,3.2,11.5,9.7,13.6l4.4,1.3c6.7,2.2,10,6.8,10,13.8M106,223.6c16.7,0,31.3-3,43.7-9.1,12.4-6.1,21.9-14.7,28.4-26,6.6-11.3,9.9-24.6,9.9-39.9V20h-47.9v126c0,10.8-3,19.2-9.1,25.4-6.1,6.1-14.3,9.2-24.7,9.2s-18.7-3.1-24.7-9.2-9.1-14.6-9.1-25.4V20H12c-8,0-12,4-12,12v9.7c0,6.7,3.2,11.2,9.7,13.6l4.4,1.3c6.7,2,10,6.6,10,13.6v78.4c0,15.4,3.3,28.7,9.9,39.9,6.6,11.3,16,19.9,28.4,26,12.4,6.1,26.9,9.1,43.7,9.1"/></svg>
+  <div class="sub">✓ je prends · ? j’hésite · ✕ j’écarte — un clic sur le nom d’un cours le renomme (Entrée pour valider, vide pour revenir au nom d’origine).</div>
+  <div class="orirow">
+    <span class="olbl">Orientation</span>
+    <div class="oriseg" id="oriseg">
+      <button data-ori="cc">CC</button>
+      <button data-ori="id">ID physique</button>
+      <button data-ori="num">Num</button>
+    </div>
+    <span class="hint" id="orihint"></span>
+    <button class="pbtn" id="helpBtn" title="Comment ça marche">?</button>
+    <button class="pbtn" id="resetBtn">⟲ Réinitialiser</button>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="cols" id="cols">
+  <div class="panel" id="pickPanel">
+    <div class="hd">
+      <h2>Enseignements</h2>
+      <span class="hint" id="pickcount"></span>
+      <button class="pbtn sm" id="hidePicker" title="Masquer la liste des cours">◀</button>
+    </div>
+    <div class="sb">
+      <input id="q" type="search" placeholder="Rechercher un cours, un enseignant…" autocomplete="off" spellcheck="false">
+      <button id="qc" class="qclear" style="display:none" title="Effacer la recherche">×</button>
+      <select class="mini" id="sortSel" title="Ordre de la liste des cours">
+        <option value="az">A → Z</option>
+        <option value="mod">Par module</option>
+      </select>
+    </div>
+    <div class="picker" id="rows"></div>
+  </div>
+
+  <div id="calcol">
+    <div class="bar">
+      <button class="pbtn" id="showPicker" style="display:none" title="Afficher la liste des cours">☰ Liste des cours</button>
+      <div class="tabs" id="tabs"></div>
+      <div class="vswitch" id="vswitch">
+        <button data-view="week">1 semestre</button>
+        <button data-view="all">4 semestres</button>
+      </div>
+      <button class="pbtn" id="pdfBtn" title="Exporter l’horaire en PDF (4 semestres + récaps)">⤓ PDF</button>
+    </div>
+    <div id="calwrap"></div>
+    <div class="legend" id="legend"></div>
+
+    <div class="panel conf">
+      <div class="hd"><h2>Chevauchements</h2>
+        <label class="altopt" title="Afficher des cours de remplacement compatibles (même module, même crédit, sans nouveau conflit)"><input type="checkbox" id="altChk"> proposer des alternatives</label>
+        <span class="hint" id="cfcount"></span></div>
+      <div id="cflist"></div>
+    </div>
+
+    <div class="panel conf">
+      <div class="hd"><h2>Contrôles du plan</h2><span class="hint" id="chkcount"></span></div>
+      <div id="chklist"></div>
+    </div>
+  </div>
+</div>
+
+<div class="recaps">
+<div class="secttl">Semestre par semestre</div>
+<div class="tl" id="tl"></div>
+
+<div class="secttl">Module par module <span>— pour vérifier le calcul à la main</span></div>
+<div class="tl" id="ml"></div>
+</div>
+
+<details class="notes">
+  <summary>Les modules, les règles &amp; les sources</summary>
+  <p><b>Structure : 120 crédits.</b> M1 tronc commun 38 · M2 enseignements approfondis de l’orientation 40 · M3 complémentaires 12 · M4 mémoire 30.</p>
+  <p><b>M1 — 38 crédits.</b> Quatre cours obligatoires (Interprétation 6, Expertises et mandats 3, Cas complexes 10, Conférences 1 = 20) plus <b>18 crédits libres</b> : tout cours de M2 ou M3 <i>sauf les pratiques avancées</i>, plus Imagerie 4, Droit pénal informatique 4 et Coordination scène de crime 2.</p>
+  <p><b>M2 — 40 crédits, deux blocs qui ne se mélangent pas.</b> <b>24 crédits</b> = trois cours sur les quatre de ton orientation. <b>16 crédits</b> = deux cours de 8 pris parmi les autres orientations (pratique avancée exclue) et les options transversales (analyse criminelle opérationnelle, causes d’incendie, expertise en écritures) — avec <b>au moins 8 crédits dans une des deux autres orientations</b>. C’est la règle d’interdisciplinarité du plan : un étudiant en Num peut donc compter Profilage des stupéfiants (CC) dans ce bloc.</p>
+  <p><b>M3 — 12 crédits</b>, note de 4.0 minimum à chaque évaluation. La liste dépend de l’orientation, et certains cours figurent dans deux listes (Analyse de données, Criminalité informatique, Imagerie, Datation, Traitement statistique).</p>
+  <p><b>M4 — mémoire, 30 crédits</b>, au printemps de la 2<sup>e</sup> année.</p>
+  <p><b>Semestres.</b> A1 = automne 1<sup>re</sup> année, P1 = printemps 1<sup>re</sup> année, A2 et P2 pour la 2<sup>e</sup> année. Chaque cours ne peut être placé que dans un semestre de la saison où le plan le donne : un cours d’automne en A1 ou A2, un cours de printemps en P1 ou P2, un cours annuel dans les quatre. L’année 1 ou 2 reste libre ; seuls Cas complexes, Causes d’incendie, Expertise en écritures, Malware, Network &amp; Cloud, Information security et le mémoire sont annoncés en 2<sup>e</sup> année par le plan. Les cours obligatoires sont fixés par l’outil : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2 ; les Conférences restent libres entre les quatre semestres.</p>
+  <p><b>Non donné en 2026-2027 :</b> Datation et chronologie, COIL, Network and Cloud Forensic, Psychologie sociale, Penetration of Web Sites, les pratiques avancées d’identification physique et de criminalistique chimique, Epistémologie, Protein MS. <b>Droit pénal informatique</b> n’est donné qu’au printemps 2028.</p>
+  <p><b>Sources.</b> Plan d’études MSc SF 2026-2027 (PDF ESC, 3 orientations) + grille horaire officielle <code>applicationspub.unil.ch</code> (étape 33623), relevée le 11.12.2026 : 743 séances du 14.09.2026 au 04.06.2027.</p>
+  <p><b>Horaires.</b> Pour la cuvée 2026-2027, le schéma hebdomadaire est réel. Pour les années suivantes il n’est pas publié : l’outil reconduit le même jour, la même heure et la même salle, ce qui reste une hypothèse de travail à recontrôler chaque septembre.</p>
+  <p><b>Logo.</b> Le logotype UNIL en tête est le fichier officiel publié par l’UNIL (<code>unil.ch/modules/refonte-assets/images/unil-logo.svg</code>), embarqué en clair dans la page.</p>
+</details>
+
+<div class="modal hide" id="modal">
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h2 id="mtitle">Comment ça marche</h2>
+    <p class="mintro">Trois étapes, et l’outil tient les comptes à ta place.</p>
+    <ol class="msteps">
+      <li><b>Choisis ton orientation</b> — CC, ID physique ou Num, en haut à gauche, ça influence le décompte des crédits.</li>
+      <li><b>Coche tes cours</b> — ✓ je prends, ? j’hésite, ✕ j’écarte. Les quatre cours obligatoires sont déjà cochés : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2, et les Conférences dans le semestre de ton choix. Pour les autres cours, choisis le semestre et, selon le cas, le module associé : M1, M2 ou M3.</li>
+      <li><b>Lis les compteurs</b> — ils passent au vert quand le module est rempli. <i>Chevauchements</i> et <i>Contrôles du plan</i> montrent si quelque chose bloque. En cas de chevauchement, des <b>alternatives</b> compatibles (même module, même nombre de crédits, sans nouveau conflit) sont proposées sous le conflit : un clic échange le cours. La case « proposer des alternatives » les masque si tu préfères. ⤓ PDF sort l’horaire complet.</li>
+    </ol>
+    <p class="mnote">Tout reste dans ton navigateur, fonctionne hors-ligne. <code>⟲ Réinitialiser</code> efface toutes les sélections.</p>
+    <div class="mfoot">
+      <label><input type="checkbox" id="mNever" checked> Ne plus afficher au démarrage</label>
+      <button class="pbtn" id="mClose">C’est parti</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">Outil personnel développé par Steven Gurtner - sans lien officiel avec l’Université de Lausanne ni l’École des sciences criminelles. Aucune garantie d’exactitude : seules les décisions du secrétariat de l’ESC et le règlement d’études font foi.</div>
+
+</div>
+
+<script>
+const DATA=[
+/* ---------- AUTOMNE ---------- */
+{id:"interp",n:"Interprétation de l’indice scientifique et prise de décision",s:"Interprétation de l’indice",e:6,t:"Taroni / Biedermann",ev:"Écrit",m2:[],pool:0,pa:0,m3:[],saison:["A"],fix:"A1",
+ slots:[["jeu","08:15","10:00","C","Cubotron/I"],["jeu","10:00","13:00","TP","Amphipôle/315"]],annee:1},
+{id:"comfor",n:"Computer forensic",s:"Computer forensic",e:6,t:"Bollé / Polewczyk",ev:"Valid. + oral",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[["lun","14:15","17:00","C","Amphipôle/146"]]},
+{id:"ivi",n:"Investigation et veille sur internet",s:"Veille sur internet",e:8,t:"Mc Nerney",ev:"Valid. + écrit",m2:["num"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","08:00","12:00","C/TP","Amphipôle/279"],["mar","13:00","17:00","C/TP","Amphipôle/279"]],annee:1},
+{id:"amsa",n:"Investigation numérique : appareils mobiles et smartphone apps",s:"Appareils mobiles",e:8,t:"Bollé / Polewczyk",ev:"Valid. + ENEP",m2:["num"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mer","08:00","12:00","C/TP","Amphipôle/146"],["mer","13:00","17:00","C/TP","Amphipôle/146"]],annee:1},
+{id:"conferences",n:"Conférences et séminaires",s:"Conférences",e:1,t:"Biedermann (coord.)",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["A","P"],
+ slots:[["jeu","16:00","18:00","C/S","Génopode/C"]],note:"Annuel, à suivre en 1re et 2e année."},
+{id:"papillaires",n:"Identification des traces papillaires et de semelles",s:"Traces papillaires",e:8,t:"Eldridge",ev:"Valid. + écrit",m2:["id"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mer","08:00","17:00","C/TP","Batochime/6209"]],annee:1},
+{id:"genetique",n:"Identification par génétique forensique",s:"Génétique forensique",e:8,t:"Taroni / Hicks‑Champod",ev:"Valid. + oral",m2:["id"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","08:00","17:00","C/TP","Batochime/6209"]],annee:1},
+{id:"chimiefond",n:"Fondamentaux de criminalistique chimique",s:"Criminalistique chim.",e:8,t:"Esseiva / Delémont",ev:"Valid. + oral",m2:["cc"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","08:00","17:00","C/TP","Batochime/2218"]],annee:1},
+{id:"stupefiants",n:"Profilage des stupéfiants",s:"Profilage stupéfiants",e:8,t:"Esseiva",ev:"Valid. + oral",m2:["cc"],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mer","08:00","12:00","C/TP","Amphipôle/279"],["mer","13:15","17:00","C/TP","Amphipôle/279"]],annee:1},
+{id:"denrees",n:"Chimie des denrées alimentaires (EPFL)",s:"Denrées alimentaires",e:3,t:"Richard",ev:"Examen",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
+ slots:[["lun","08:15","10:00","C/TP","hors UNIL"]],note:"EPFL — modalités selon l’institution."},
+{id:"toxicologie",n:"Toxicologie analytique et dopage",s:"Toxicologie",e:3,t:"Augsburger",ev:"Oral",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
+ slots:[["lun","14:15","16:00","C","Amphipôle/210"]],annee:1},
+{id:"biometrics",n:"Biometrics",s:"Biometrics",e:3,t:"Marcel",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["A"],
+ slots:[["jeu","10:00","13:00","C","Amphipôle/279"]]},
+{id:"dpi",n:"Droit pénal informatique",s:"Droit pénal informatique",e:4,t:"P. Meyer",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["jeu","08:30","12:00","C","Géopolis/1628"]],
+ note:"Donné exceptionnellement à l’automne 2026, puis au printemps 2028."},
+
+/* ---------- 2e ANNÉE AUTOMNE ---------- */
+{id:"cascomplexes",n:"Cas complexes",s:"Cas complexes",e:10,t:"Divers",ev:"Valid. + oral",m2:[],pool:0,pa:0,m3:[],saison:["A"],fix:"A2",
+ slots:[["ven","08:00","12:00","C/TP","Amphipôle/279"],["ven","13:00","17:00","C/TP","Amphipôle/279"]],annee:2},
+{id:"causes",n:"Causes d’incendie ou d’explosion",s:"Causes incendie",e:8,t:"Delémont",ev:"Valid. + oral",m2:[],pool:1,pa:0,m3:[],saison:["A"],
+ slots:[["lun","08:00","17:00","C/TP","Génopode/A"]],annee:2},
+{id:"expertiseecr",n:"Expertise en écritures et signatures",s:"Écritures & signatures",e:8,t:"C. Moret",ev:"VCN",m2:[],pool:1,pa:0,m3:[],saison:["A"],
+ slots:[["lun","08:00","17:00","C/TP","Cubotron/II"]],annee:2},
+{id:"malware",n:"Malware & cyber threats",s:"Malware & cyber",e:5,t:"Bangerter",ev:"Validation",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[["jeu","14:00","18:00","C","Amphipôle/279"]],annee:2},
+{id:"infosec",n:"Information, security and privacy (HEC)",s:"Info. security (HEC)",e:3,t:"Huguenin",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[["jeu","08:30","12:00","C","Internef/237"]],note:"Cours HEC — modalités selon la faculté.",annee:2},
+
+/* ---------- PRINTEMPS ---------- */
+{id:"expertises",n:"Les expertises, les mandats et les rapports",s:"Expertises & mandats",e:3,t:"Biedermann",ev:"ENEP",m2:[],pool:0,pa:0,m3:[],saison:["P"],fix:"P1",
+ slots:[["mar","08:00","10:00","C","Génopode/C"]],annee:1},
+{id:"crypto",n:"Cryptographie et authentification numérique",s:"Cryptographie",e:8,t:"Jaquet‑Chiffelle",ev:"Valid. + oral",m2:["num"],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mer","08:00","12:00","C/TP","Batochime/5112"],["mer","13:00","17:00","C/TP","Batochime/5112"]],annee:1},
+{id:"prava",n:"Pratique avancée en investigation et identification numériques",s:"Pratique avancée num.",e:8,t:"D. Bollé",ev:"Validations",m2:["num"],pool:0,pa:1,m3:[],saison:["P"],
+ slots:[["ven","08:00","12:00","TP","Amphipôle/279"],["ven","14:00","18:00","TP","Amphipôle/279"]],
+ note:"Exclue des 18 ECTS à choix du tronc commun (note 2) et du bloc interdisciplinarité.",annee:1},
+{id:"analysecrimop",n:"Analyse criminelle opérationnelle",s:"Analyse criminelle op.",e:8,t:"Rossy",ev:"Valid. + oral",m2:[],pool:1,pa:0,m3:[],saison:["P"],
+ slots:[["jeu","09:00","12:00","C/TP","Amphipôle/279"],["jeu","13:00","17:00","C/TP","Amphipôle/279"]],annee:1},
+{id:"armes",n:"Identification d’armes à feu à partir d’éléments de munition",s:"Armes à feu",e:8,t:"Biedermann / Riva",ev:"Valid. + oral",m2:["id"],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mer","08:00","12:00","C/TP","Batochime/2218"],["mer","13:00","17:00","C/TP","Batochime/2218"]],annee:1},
+{id:"microtraces",n:"Microtraces organiques",s:"Microtraces organiques",e:8,t:"Massonnet",ev:"Valid. + oral",m2:["cc"],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mer","08:00","12:00","C/TP","Batochime/6209"],["mer","13:15","17:00","C/TP","Batochime/6209"]],annee:1},
+{id:"analydonnees",n:"Analyse de données en sécurité et renseignement",s:"Analyse de données",e:6,t:"Rossy",ev:"Valid. + écrit",m2:[],pool:0,pa:0,m3:["id","num"],saison:["P"],
+ slots:[["mar","13:00","15:00","TP","Amphipôle/279"]],
+ note:"Seul le TP du mardi 13h-15h est donné pour les étudiants en science forensique. La séance du lundi 10h-12h est annoncée côté criminologie — à confirmer.",annee:1},
+{id:"media",n:"Media security (EPFL)",s:"Media security",e:6,t:"Ebrahimi",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],
+ slots:[["lun","12:15","15:00","C","hors UNIL"]],note:"EPFL — modalités selon l’institution."},
+{id:"imagerie",n:"Imagerie forensique avancée",s:"Imagerie forensique",e:4,t:"Voisard / Daudigny",ev:"Valid. notée",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["P"],
+ slots:[["mar","10:00","12:00","C","Batochime/6209"],["mar","13:00","17:00","TP","Batochime/6209"]],
+ note:"6 h de présence hebdo pour 4 ECTS — le poste le plus coûteux en temps du plan."},
+{id:"criminfo",n:"Criminalité informatique et cybercriminalité : études de cas",s:"Cybercriminalité (cas)",e:3,t:"Nicolet / Müller",ev:"Oral",m2:[],pool:0,pa:0,m3:["id","num"],saison:["P"],
+ slots:[["mar","13:00","17:00","C","Amphipôle/315"]]},
+{id:"statbay",n:"Introduction à la statistique bayésienne",s:"Statistique bayésienne",e:3,t:"Bozza",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["P"],
+ slots:[["lun","14:00","18:00","C/TP","Cubotron/I"]],annee:1},
+{id:"traitementstat",n:"Traitement statistique des données",s:"Traitement statistique",e:3,t:"Esseiva",ev:"VCN",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["P"],
+ slots:[["lun","10:15","12:00","C/TP","Cubotron/I"]]},
+{id:"ecotox",n:"Ecotoxicologie (FGSE)",s:"Ecotoxicologie",e:3,t:"Chèvre",ev:"Examen",m2:[],pool:0,pa:0,m3:["cc"],saison:["P"],
+ slots:[["mar","14:15","16:00","C","Géopolis/1620"]]},
+
+/* ---------- HORS GRILLE ---------- */
+{id:"coordsdc",n:"Coordination scène de crime",s:"Coordination scène de crime",e:2,t:"Delémont",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["P"],off:1,
+ slots:[],note:"Au plan d’études mais absente de la grille 2026‑27 (Delémont) — à confirmer."},
+{id:"bfhalgo",n:"Bases de l’informatique, programmation C et assembleur (BFH‑TI)",s:"Programmation C (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],off:1,
+ slots:[],note:"Cours externe BFH, absent de la grille UNIL.",annee:1},
+{id:"bfhos",n:"Systèmes d’exploitation (BFH‑TI)",s:"Systèmes d’exploitation (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],off:1,
+ slots:[],note:"Cours externe BFH, absent de la grille UNIL.",annee:1},
+{id:"network",n:"Network and Cloud Forensic",s:"Network & Cloud",e:5,t:"G. Souvignet",ev:"Écrit",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],off:1,
+ slots:[],note:"Non donné en 2026‑2027 (congé scientifique).",annee:2},
+{id:"policing",n:"Policing",s:"Policing",e:3,t:"Ribaux",ev:"Oral",m2:[],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mar","10:00","12:00","C","Cubotron/I"]]},
+{id:"criminternet",n:"Criminalité sur Internet",s:"Criminalité Internet",e:3,t:"Caneppele",ev:"Validation",m2:[],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mer","10:00","12:00","C","Génopode/B"]]},
+{id:"medleg",n:"Médecine légale",s:"Médecine légale",e:3,t:"Divers",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","14:15","18:00","C","Génopode/B"]],
+ note:"Droit les 7 premières semaines, puis science forensique sur le semestre complet."},
+{id:"introjur",n:"Introduction juridique DCS",s:"Intro juridique",e:5,t:"Dongois / Fornage",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","08:30","11:00","C","Anthropole/3032"],["mar","13:00","17:00","C","Anthropole/3077"]],
+ note:"Compléments d'horaire sur Moodle."},
+{id:"delinqjuv",n:"Délinquance juvénile",s:"Délinquance juvénile",e:6,t:"Aebi",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mer","08:00","09:45","C","Génopode/B"],["jeu","08:00","09:45","C","Amphimax/415"]]},
+{id:"activitesmentales",n:"Des activités mentales au comportement : le cerveau dans tous ses états",s:"Activités mentales",e:3,t:"Preissmann / Toni",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["jeu","14:15","16:00","C","Anthropole/2120"]]},
+{id:"preventcours",n:"Prévention de la criminalité (cours)",s:"Prévention crim. C",e:2,t:"Jendly",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","13:00","15:00","C","Amphimax/412"]]},
+{id:"preventtp",n:"Prévention de la criminalité (TP)",s:"Prévention crim. TP",e:3,t:"Jendly",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["A"],
+ slots:[["mar","15:00","17:00","TP","Amphimax/412"]],
+ note:"Le TP suit le cours, même après-midi."},
+{id:"psychopatho",n:"Psychopathologie des déviances",s:"Psychopathologie",e:3,t:"Delacrausaz",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[["mar","08:15","10:00","C","Géopolis/1612"]]},
+{id:"psychosoc",n:"Psychologie sociale : théorie",s:"Psychologie sociale",e:6,t:"Staerklé",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["P"],
+ slots:[],off:true,note:"Non donné en 2026-2027."},
+{id:"coil",n:"Chemical Criminalistics of Unusual Traces (COIL)",s:"COIL",e:2,t:"Massonnet",ev:"Projet + oral",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
+ slots:[],off:true,note:"Non donné en 2026-2027 (congé scientifique)."},
+{id:"datation",n:"Datation et chronologie",s:"Datation",e:3,t:"Weyermann",ev:"Validations",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["A"],
+ slots:[],off:true,note:"Non donné en 2026-2027 (congé scientifique)."},
+{id:"pentest",n:"Penetration of Web Sites",s:"Penetration web",e:3,t:"Benoist",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[],off:true,note:"BTI4203, non donné en 2026-2027."},
+{id:"pravail",n:"Pratique avancée en identification physique",s:"Pratique avancée ID phys.",e:8,t:"Taroni / Biedermann",ev:"VCN",m2:["id"],pool:0,pa:1,m3:[],saison:["P"],annee:1,
+ slots:[],off:1,note:"Absente de la grille 2026-2027 (étape 33623) — horaire à confirmer."},
+{id:"pravacc",n:"Pratique avancée en criminalistique chimique",s:"Pratique avancée CC",e:8,t:"Divers",ev:"Validations",m2:["cc"],pool:0,pa:1,m3:[],saison:["P"],annee:1,
+ slots:[],off:1,note:"Absente de la grille 2026-2027 (étape 33623) — horaire à confirmer."},
+{id:"epistemologie",n:"Épistémologie, crime et criminologie",s:"Épistémologie",e:3,t:"Baume",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["P"],
+ slots:[],off:1,note:"Cours de criminologie — absent de la grille de cette étape."},
+{id:"proteinms",n:"Protein mass spectrometry and proteomics (EPFL)",s:"Protein MS (EPFL)",e:3,t:"Dayon",ev:"Examen",m2:[],pool:0,pa:0,m3:["cc"],saison:["P"],
+ slots:[],off:1,note:"EPFL — modalités selon l’institution."},
+{id:"memoire",n:"Mémoire de master",s:"Mémoire",e:30,t:"—",ev:"Écrit + défense orale",m2:[],pool:0,pa:0,m3:[],saison:["P"],annee:2,
+ slots:[]}
+];
+
+/* ---------- constantes ---------- */
+const OBLIG=["interp","expertises","cascomplexes","conferences"];
+const BYID={};DATA.forEach(c=>{BYID[c.id]=c;});
+const TERMS=["A1","P1","A2","P2"];
+const TERMSHORT={A1:"A1",P1:"P1",A2:"A2",P2:"P2"};
+const TERMHEAD={A1:"Aut. · 1re année",P1:"Print. · 1re année",A2:"Aut. · 2e année",P2:"Print. · 2e année"};
+const TERMSLONG={A1:"Automne · 1re année",P1:"Printemps · 1re année",A2:"Automne · 2e année",P2:"Printemps · 2e année"};
+const ORI_SHORT={cc:"CC",id:"ID physique",num:"Num"};
+const ORI_LONG={cc:"criminalistique chimique",id:"identification physique",num:"investigation et identification numériques"};
+const MODLBL={M1:"M1",M2:"M2",M3:"M3",M4:"M4"};
+const MODTIP={M1:"M1 — tronc commun (38 crédits)",M2:"M2 — approfondissement (40 crédits)",M3:"M3 — complémentaires (12 crédits)",M4:"M4 — mémoire (30 crédits)"};
+const TOL=5,KEY="mscsf_generique_v1";
+
+/* ---------- état ---------- */
+function fresh(ori){const rank={};OBLIG.forEach(id=>{if(!BYID[id]||!BYID[id].off)rank[id]="a";});
+  return {ori:ori||"",tab:"A1",rank,mod:{},term:{},name:{},openNo:false,cours:true,view:"all",sort:"az",alts:true,helpSeen:false};}
+let state=fresh("");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);if(!raw)return;
+    const o=JSON.parse(raw);
+    state=fresh((o.ori&&ORI_SHORT[o.ori])?o.ori:"");
+    state.tab=TERMS.indexOf(o.tab)>=0?o.tab:"A1";
+    state.rank=o.rank||{};state.mod=o.mod||{};state.term=o.term||{};
+    state.name=o.name||{};state.openNo=!!o.openNo;
+    state.view="all";state.cours=o.cours!==false;state.helpSeen=!!o.helpSeen;
+    state.sort=o.sort==="mod"?"mod":"az";
+    state.alts=o.alts!==false;
+  }catch(e){state=fresh("num");}
+}
+
+/* ---------- règles ---------- */
+const isOk=id=>state.rank[id]==="a";
+const isMaybe=id=>state.rank[id]==="b";
+const isNo=id=>state.rank[id]==="c";
+const inPlay=id=>isOk(id)||isMaybe(id);
+const isMem=c=>c.id==="memoire";
+const canM2own=c=>!!c.m2&&c.m2.indexOf(state.ori)>=0;
+const canM2pool=c=>!c.pa&&(c.pool===1||(!!c.m2&&c.m2.length>0&&c.m2.indexOf(state.ori)<0));
+const isInter=c=>!c.pa&&!!c.m2&&c.m2.length>0&&c.m2.indexOf(state.ori)<0;
+const canM3=c=>!!c.m3&&c.m3.indexOf(state.ori)>=0;
+const canM1=c=>!c.pa&&!isMem(c);
+function modsFor(c){
+  if(!state.ori)return[];
+  if(isMem(c))return["M4"];
+  const o=[];
+  if(canM1(c))o.push("M1");
+  if(canM2own(c)||canM2pool(c))o.push("M2");
+  if(canM3(c))o.push("M3");
+  return o;
+}
+function defMod(c){
+  if(!modsFor(c).length)return"";
+  if(isMem(c))return"M4";
+  if(OBLIG.indexOf(c.id)>=0)return"M1";
+  if(canM2own(c))return"M2";
+  if(canM3(c))return"M3";
+  if(canM2pool(c))return"M2";
+  return"M1";
+}
+function modOf(c){
+  const ms=modsFor(c);
+  if(!ms.length)return"";
+  const m=state.mod[c.id];
+  return (m&&ms.indexOf(m)>=0)?m:defMod(c);
+}
+const dispName=c=>state.name[c.id]||c.s;
+const TERMSHORTof=c=>TERMSHORT[termOf(c)];
+function defTerm(c){
+  const ts=termsFor(c);
+  const s=(c.saison&&c.saison[0])||"A";
+  const want=(s==="A"?"A":"P")+(c.annee===2?"2":"1");
+  return ts.indexOf(want)>=0?want:ts[0];
+}
+const termOf=c=>{const t=state.term[c.id];return t&&termsFor(c).indexOf(t)>=0?t:defTerm(c);};
+const seasonOf=t=>t[0];
+const yearOf=t=>+t[1];
+const termsFor=c=>{if(c.fix)return[c.fix];const a=TERMS.filter(t=>(c.saison||["A","P"]).indexOf(t[0])>=0);return a.length?a:TERMS;};
+
+/* ---------- totaux ---------- */
+function totals(){
+  const sure={M1:0,M2a:0,M2b:0,M3:0},may={M1:0,M2a:0,M2b:0,M3:0};
+  let m4=0,obl=0,free=0,inter=0;
+  DATA.forEach(c=>{
+    if(!inPlay(c.id))return;
+    const m=modOf(c),t=isOk(c.id)?sure:may;
+    if(!m)return;
+    if(m==="M1"){t.M1+=c.e;if(isOk(c.id)){OBLIG.indexOf(c.id)>=0?obl+=c.e:free+=c.e;}}
+    else if(m==="M2"){
+      if(canM2own(c))t.M2a+=c.e;
+      else{t.M2b+=c.e;if(isOk(c.id)&&isInter(c))inter+=c.e;}
+    }
+    else if(m==="M3")t.M3+=c.e;
+    else if(m==="M4"&&isOk(c.id))m4+=c.e;
+  });
+  const S=sure.M1+sure.M2a+sure.M2b+sure.M3+m4;
+  const M=may.M1+may.M2a+may.M2b+may.M3;
+  return{sure,may,m4,obl,free,inter,S,M};
+}
+
+/* ---------- cartes ---------- */
+const statusOf=(v,x)=>!v?"na":(v<x||v>x+TOL?"no":"ok");
+const overTxt=(v,x)=>v>x?`<span class="ovr">+${v-x}</span>`:"";
+function hintFor(st,v,x,info){
+  if(st==="no"&&v&&v<x)return"manque "+(x-v)+" crédit"+((x-v)>1?"s":"");
+  if(st==="no"&&v>x)return(v-x-TOL)+" de trop (marge +"+TOL+")";
+  return info;
+}
+function card(k,v,goal_,hint,cls,sure,may){
+  const pct=Math.min(100,v/goal_*100),pm=Math.min(100-pct,may/goal_*100);
+  return `<div class="sc ${cls}"><div class="k"><span>${k}</span>${cls==="ok"?'<span class="chk">✓</span>':""}</div>
+    <div class="v">${v}<small>/${goal_}</small>${cls==="no"?"":overTxt(v,goal_)}</div>
+    <div class="h">${hintFor(cls,v,goal_,hint)}</div>
+    <div class="bar2"><i class="sure" style="width:${pct}%"></i><i class="maybe" style="width:${pm}%"></i></div></div>`;
+}
+function celebrate(){
+  const st=document.getElementById("stats");
+  st.classList.remove("celebrate");void st.offsetWidth;st.classList.add("celebrate");
+  setTimeout(()=>st.classList.remove("celebrate"),1500);
+}
+let lastValid=null;
+function renderStats(){
+  const t=totals(),s=t.sure,m=t.may;
+  const plus=mm=>mm>0?` (dont ${mm} en hésitation)`:"";
+  const m2=s.M2a+s.M2b,m2may=m.M2a+m.M2b;
+  const subCompleted=(s.M2a===24&&s.M2b===16&&t.inter>=8);
+  const st1=statusOf(s.M1,38),st3=statusOf(s.M3,12),st4=statusOf(t.m4,30),st5=statusOf(t.S,120);
+  const st2=(m2&&!subCompleted)?"no":statusOf(m2,40);
+  const h2=`bloc 24 : ${s.M2a}/24 · bloc 16 : ${s.M2b}/16 · interdisc. ${t.inter}/8`;
+  document.getElementById("stats").innerHTML=
+    card("M1 · tronc commun",s.M1,38,`${t.obl} imposés + ${t.free} au choix`+(plus(m.M1)||""),st1,s.M1,m.M1)+
+    card("M2 · "+(state.ori?ORI_SHORT[state.ori]:"à choisir"),m2,40,state.ori?h2+(plus(m2may)||""):"choisis ton orientation",st2,m2,m2may)+
+    card("M3 · complémentaires",s.M3,12,"chaque note ≥ 4.0"+(plus(m.M3)||""),st3,s.M3,m.M3)+
+    card("M4 · mémoire",t.m4,30,"printemps de la 2e année",st4,t.m4,0)+
+    card("Total",t.S,120,"M1 + M2 + M3 + M4"+(plus(t.M)||""),st5,t.S,t.M);
+  const allOk=[st1,st2,st3,st4,st5].every(x=>x==="ok");
+  if(allOk&&lastValid!==true)celebrate();
+  lastValid=allOk;
+}
+
+/* ---------- contrôles ---------- */
+function checks(){
+  const out=[],t=totals(),s=t.sure,sel=DATA.filter(c=>inPlay(c.id));
+  if(!state.ori||!sel.length)return out;
+  if(s.M2a>0&&s.M2a!==24)out.push(["M2","Bloc 24 : trois cours de 8 ECTS de ton orientation, soit 24 exactement. Tu en as "+s.M2a+"."]);
+  if(s.M2b>0&&s.M2b!==16)out.push(["M2","Bloc 16 : deux cours de 8 ECTS, soit 16 exactement. Tu en as "+s.M2b+"."]);
+  if(s.M2b>0&&t.inter<8)out.push(["M2","Interdisciplinarité : au moins 8 ECTS dans une des deux autres orientations (pratique avancée exclue). Tu en as "+t.inter+"."]);
+  sel.forEach(c=>{if(!modOf(c))out.push(["ORI",dispName(c)+" n’est pas imputable dans l’orientation "+ORI_SHORT[state.ori]+" : retire-le ou change d’orientation."]);});
+  return out;
+}
+function renderChecks(){
+  const out=checks();
+  document.getElementById("chkcount").textContent=out.length?out.length+" point"+(out.length>1?"s":""):"";
+  const el=document.getElementById("chklist");
+  if(!DATA.some(c=>inPlay(c.id))){el.innerHTML=`<div class="empty" style="color:#8d8679">Aucun cours sélectionné pour l’instant.</div>`;return;}
+  el.innerHTML=out.length
+    ? out.map(x=>`<div class="item"><span class="tag soft">${x[0]}</span><span>${x[1]}</span></div>`).join("")
+    : `<div class="empty">Aucune incompatibilité : chaque cours est imputable et son semestre correspond au plan.</div>`;
+}
+
+/* ---------- liste des cours ---------- */
+function groups(){
+  const O=ORI_SHORT[state.ori];
+  return [
+    {k:"M1",f:c=>OBLIG.indexOf(c.id)>=0,lbl:"M1 — obligatoire",goal:20,gd:"Quatre cours imposés, 20 crédits."},
+    {k:"M1",f:c=>OBLIG.indexOf(c.id)<0,lbl:"M1 — 18 crédits au choix",goal:18,gd:"Tout cours de M2 ou M3 sauf les pratiques avancées, plus imagerie, droit pénal informatique, coordination scène de crime."},
+    {k:"M2",f:c=>canM2own(c),lbl:"M2 — 24 crédits · "+O,goal:24,gd:"Trois cours sur les quatre de ton orientation."},
+    {k:"M2",f:c=>canM2pool(c),lbl:"M2 — 16 crédits · interdisciplinarité & options",goal:16,gd:"Deux cours de 8, dont au moins un d’une autre orientation."},
+    {k:"M3",f:c=>canM3(c),lbl:"M3 — 12 crédits · "+O,goal:12,gd:"Note de 4.0 minimum à chaque évaluation."},
+    {k:"M4",f:c=>isMem(c),lbl:"M4 — mémoire",goal:30,gd:""}
+  ];
+}
+function row(c){
+  const r=state.rank[c.id]||"";
+  const cls="row"+(r==="a"?" r-a":r==="b"?" r-b":r==="c"?" r-c":"");
+  const ts=termsFor(c);
+  const tSel=ts.length>1
+    ? `<select class="mini" data-term="${c.id}" title="Semestre">`+
+      ts.map(t=>`<option value="${t}"${termOf(c)===t?" selected":""}>${TERMSHORT[t]}</option>`).join("")+`</select>`
+    : `<span style="color:#8d8679" title="Semestre fixé par le plan d’études">${TERMSHORT[ts[0]]}</span>`;
+  const ms=modsFor(c);
+  const modSel=ms.length>1
+    ? `<select class="mini" data-mod="${c.id}" title="Module d’imputation">`+ms.map(x=>`<option value="${x}"${modOf(c)===x?" selected":""}>${MODLBL[x]}</option>`).join("")+`</select>`
+    : `<span style="color:#8d8679">${MODLBL[ms[0]]}</span>`;
+  return `<div class="${cls}">
+    <div class="l1">
+      <span class="nm" data-ren="${c.id}" title="${c.n}${c.note?" — "+c.note:""} — cliquer pour renommer">${dispName(c)}${c.note?' <span class="info" title="'+c.note.replace(/"/g,"&quot;")+'">ⓘ</span>':""}</span>
+      <span class="ec">${c.e}</span>
+      <span class="rk">
+        <button data-rk="a" data-id="${c.id}" class="${r==="a"?"on a":""}" title="Je le prends">✓</button>
+        <button data-rk="b" data-id="${c.id}" class="${r==="b"?"on b":""}" title="J’hésite">?</button>
+        <button data-rk="c" data-id="${c.id}" class="${r==="c"?"on c":""}" title="Je l’écarte">✕</button>
+      </span>
+    </div>
+    <div class="l3"><span>${c.t} · ${c.ev}${c.off?" · hors grille":""}</span>${tSel}${modSel}</div>
+  </div>`;
+}
+function setOri(o){
+  if(!ORI_SHORT[o]||state.ori===o)return;
+  state.ori=o;state.mod={};
+  save();
+  document.getElementById("oriseg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.ori===state.ori));
+  document.getElementById("oriseg").classList.remove("need");
+  document.getElementById("orihint").textContent=ORI_LONG[state.ori];
+  render();
+}
+function renderPicker(){
+  const wrap=document.getElementById("rows");
+  if(!state.ori){
+    wrap.innerHTML=`<div class="choose">
+      <p><b>Choisis ton orientation</b> pour afficher les cours.</p>
+      <div class="cbtns">
+        <button class="pbtn" data-pick="cc">CC</button>
+        <button class="pbtn" data-pick="id">ID physique</button>
+        <button class="pbtn" data-pick="num">Num</button>
+      </div>
+      <p class="chint">CC : criminalistique chimique · ID physique : identification physique · Num : investigation et identification numériques.<br>Ce choix détermine la liste des 24 crédits du M2 et celle du M3.</p>
+    </div>`;
+    wrap.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>setOri(b.dataset.pick));
+    document.getElementById("pickcount").textContent="";
+    return;
+  }
+  const q=norm(query.trim());
+  const hit=c=>!q||norm(c.n+" "+c.s+" "+(c.t||"")+" "+c.id).includes(q);
+  let html="",nHit=0,rowsHandled=0;
+  const gList=groups().map(g=>({g,all:DATA.filter(c=>modOf(c)===g.k&&g.f(c)&&!isNo(c.id)&&hit(c))}))
+    .filter(x=>x.all.length);
+  if(state.sort==="az"){
+    const all=gList.reduce((a,x)=>a.concat(x.all),[])
+      .sort((a,b)=>dispName(a).localeCompare(dispName(b),"fr",{sensitivity:"base"}));
+    if(all.length){
+      nHit+=all.length;
+      const sum=all.filter(c=>isOk(c.id)).reduce((a,c)=>a+c.e,0);
+      html+=`<div class="grp"><div class="gh"><span>Tous les cours</span><span class="tot">${sum} / 120 crédits</span></div>\n        ${all.map(row).join("")}</div>`;
+    }
+  }else{
+    gList.forEach(x=>{
+      const g=x.g,all=x.all;
+      nHit+=all.length;
+      all.sort((a,b)=>{
+        const ta=TERMS.indexOf(termOf(a)),tb=TERMS.indexOf(termOf(b));
+        if(ta!==tb)return ta-tb;return b.e-a.e;
+      });
+      const sum=all.filter(c=>isOk(c.id)).reduce((a,c)=>a+c.e,0);
+      html+=`<div class="grp"><div class="gh"><span>${g.lbl}</span><span class="tot">${sum} / ${g.goal}</span></div>
+      ${g.gd?`<div class="gd">${g.gd}</div>`:""}${all.map(row).join("")}</div>`;
+    });
+  }
+  const noAll=DATA.filter(c=>isNo(c.id)),no=noAll.filter(hit);
+  nHit+=no.length;
+  if(no.length){
+    const openNo=q?true:state.openNo;
+    html+=`<div class="grp"><div class="gh"><span>Écartés (${noAll.length})</span>
+      <span class="tot" id="toggleNo" style="cursor:pointer;color:#8d8679">${openNo?"masquer":"afficher"}</span></div>
+      <div id="noList" style="display:${openNo?"block":"none"}">
+      ${no.map(c=>`<div class="row r-c" style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <span class="nm" style="font-size:11.5px">${c.n}</span>
+        <span class="ec">${c.e}<button data-rk="" data-id="${c.id}" style="border:none;background:none;cursor:pointer;color:#8d8679;font-size:12px;margin-left:4px">↺</button></span>
+      </div>`).join("")}</div></div>`;
+  }
+  if(q&&!nHit){const e=query.trim().replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+    html=`<div class="nohit">Aucun cours ne correspond à « ${e} ».</div>`;}
+  wrap.innerHTML=html;
+  document.getElementById("pickcount").textContent=
+    DATA.filter(c=>isOk(c.id)).length+" pris · "+DATA.filter(c=>isMaybe(c.id)).length+" hésit.";
+  wrap.querySelectorAll("button[data-rk]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.id,r=b.dataset.rk;
+    if(r===""){delete state.rank[id];}
+    else if(state.rank[id]===r){delete state.rank[id];}
+    else state.rank[id]=r;
+    if(!state.term[id])state.term[id]=defTerm(BYID[id]);
+    save();render();
+  });
+  wrap.querySelectorAll("select[data-term]").forEach(s=>s.onchange=()=>{
+    state.term[s.dataset.term]=s.value;save();render();});
+  wrap.querySelectorAll("select[data-mod]").forEach(s=>s.onchange=()=>{
+    state.mod[s.dataset.mod]=s.value;save();render();});
+  wrap.querySelectorAll("[data-ren]").forEach(el=>el.onclick=ev=>{
+    ev.stopPropagation();
+    const id=el.dataset.ren,c=BYID[id];
+    const inp=document.createElement("input");
+    inp.className="renin";inp.value=state.name[id]||c.s;inp.placeholder=c.s;
+    inp.title="Entrée pour valider · vide pour revenir à « "+c.s+" »";
+    let done=false;
+    const finish=commit=>{
+      if(done)return;done=true;
+      if(commit){
+        const v=inp.value.trim();
+        if(v&&v!==c.s)state.name[id]=v;else delete state.name[id];
+        save();
+      }
+      render();
+    };
+    inp.onkeydown=e=>{
+      if(e.key==="Enter"){e.preventDefault();finish(true);}
+      else if(e.key==="Escape"){e.preventDefault();finish(false);}
+    };
+    inp.onblur=()=>finish(true);
+    el.replaceWith(inp);inp.focus();inp.select();
+  });
+  const tn=document.getElementById("toggleNo");
+  if(tn)tn.onclick=()=>{state.openNo=!state.openNo;save();renderPicker();};
+}
+
+/* ---------- horaire ---------- */
+const DAYS=["lun","mar","mer","jeu","ven"];
+const toMin=t=>{const a=t.split(":");return +a[0]*60+ +a[1];};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function conflicts(){
+  const out=[];
+  TERMS.forEach(t=>{
+    DAYS.forEach(d=>{
+      const blocks=[];
+      DATA.forEach(c=>{if(!inPlay(c.id)||termOf(c)!==t)return;
+        c.slots.filter(s=>s[0]===d).forEach(s=>blocks.push({c,s}));});
+      for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){
+        const A=blocks[i],B=blocks[j];if(A.c.id===B.c.id)continue;
+        const s=Math.max(toMin(A.s[1]),toMin(B.s[1])),e=Math.min(toMin(A.s[2]),toMin(B.s[2]));
+        if(e>s)out.push({t,d,a:A.c,b:B.c,s,e,soft:!(isOk(A.c.id)&&isOk(B.c.id))});
+      }
+    });
+  });
+  return out;
+}
+function calMarks(){
+  const cf=conflicts(),hard={},soft={};
+  cf.forEach(x=>{[x.a.id,x.b.id].forEach(i=>{
+    if(x.soft){if(!hard[i])soft[i]=true;}else{hard[i]=true;delete soft[i];}});});
+  return{cf,hard,soft};
+}
+function buildCal(term,compact){
+  const H0=8*60,H1=18*60,span=H1-H0;
+  const marks=calMarks(),hard=marks.hard,soft=marks.soft;
+  const dn=["Lundi","Mardi","Mercredi","Jeudi","Vendredi"];
+  let head=`<div></div>`+DAYS.map((d,i)=>`<div>${compact?dn[i].slice(0,3):dn[i]}</div>`).join("");
+  let body=`<div></div>`;
+  for(let h=8;h<=18;h++){
+    if(compact&&h%2)continue;
+    const tp=h===18?"calc(100% - 9px)":((h*60-H0)/span*100)+"%";
+    body+=`<div class="tick" style="top:${tp}">${String(h).padStart(2,"0")}${compact?"":" :00"}</div>`;
+  }
+  DAYS.forEach(d=>{
+    const blocks=[];
+    DATA.forEach(c=>{if(!inPlay(c.id)||termOf(c)!==term)return;
+      c.slots.filter(s=>s[0]===d).forEach(s=>blocks.push({c,s}));});
+    blocks.sort((x,y)=>toMin(x.s[1])-toMin(y.s[1])||toMin(x.s[2])-toMin(y.s[2]));
+    /* Regroupe en grappes de blocs qui se chevauchent : seuls les blocs
+       d’une même grappe sont partagés en colonnes, le reste prend toute la largeur. */
+    const clusters=[];let cur=null;
+    blocks.forEach(b=>{
+      const s0=toMin(b.s[1]),e0=toMin(b.s[2]);
+      if(!cur||s0>=cur.end){cur={end:e0,items:[]};clusters.push(cur);}
+      else cur.end=Math.max(cur.end,e0);
+      cur.items.push(b);
+    });
+    clusters.forEach(cl=>{
+      const laneEnds=[];
+      cl.items.forEach(b=>{const s0=toMin(b.s[1]);let i=0;
+        while(laneEnds[i]!==undefined&&laneEnds[i]>s0)i++;
+        laneEnds[i]=toMin(b.s[2]);b.lane=i;});
+      cl.items.forEach(b=>b.lanes=laneEnds.length);
+    });
+    let cells="";
+    blocks.forEach(b=>{
+      const top=(toMin(b.s[1])-H0)/span*100,hgt=(toMin(b.s[2])-toMin(b.s[1]))/span*100;
+      const m=modOf(b.c);
+      const cls="blk "+({M1:"m1",M2:"m2",M3:"m3"}[m]||"m1")
+        +(isMaybe(b.c.id)?" hatch mb":"")+((hard[b.c.id]||soft[b.c.id])?" cf":"");
+      const n=b.lanes||1,w=100/n;
+      const left=n>1?`calc(${b.lane*w}% + 1px)`:"0",width=n>1?`calc(${w}% - 2px)`:"100%";
+      cells+=`<div class="${cls}" style="top:${top}%;height:${hgt}%;left:${left};width:${width}"
+        title="${b.c.n} · ${b.s[3]} · ${b.s[4]}${isMaybe(b.c.id)?" · (hésitation)":""}">
+        <b>${dispName(b.c)}</b>${compact?"":`<span>${b.s[1]}–${b.s[2]}</span>${hgt>9?`<em>${b.s[4]}</em>`:""}`}
+        ${hard[b.c.id]?'<span class="tagc"></span>':soft[b.c.id]?'<span class="tagc soft"></span>':""}</div>`;
+    });
+    body+=`<div class="col">${cells}</div>`;
+  });
+  return `<div class="cal-head">${head}</div><div class="cal-body">${body}</div>`;
+}
+/* ---------- alternatives de cours ---------- */
+const escAttr=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function bucketOf(c){const m=modOf(c);if(!m)return"";return m==="M2"?(canM2own(c)?"M2a":"M2b"):m;}
+function slotClash(c1,c2){
+  for(const a of c1.slots||[])for(const b of c2.slots||[]){
+    if(a[0]!==b[0])continue;
+    if(Math.min(toMin(a[2]),toMin(b[2]))>Math.max(toMin(a[1]),toMin(b[1])))return true;
+  }
+  return false;
+}
+function findAlts(X,other,t){
+  if(OBLIG.indexOf(X.id)>=0||isMem(X)||X.off)return[];
+  const m=modOf(X),bk=bucketOf(X);
+  if(!m)return[];
+  const out=[];
+  DATA.forEach(Y=>{
+    if(Y.id===X.id||Y.id===other.id||Y.off||isNo(Y.id)||inPlay(Y.id))return;
+    if(Y.e!==X.e||OBLIG.indexOf(Y.id)>=0)return;
+    if(modsFor(Y).indexOf(m)<0)return;
+    if(m==="M2"&&((canM2own(Y)?"M2a":"M2b")!==bk))return;
+    const ts=termsFor(Y).slice().sort((a,b)=>((a===t)?0:1)-((b===t)?0:1));
+    for(const t2 of ts){
+      let ok=true;
+      DATA.forEach(Z=>{
+        if(!ok||Z.id===X.id||Z.id===Y.id||!inPlay(Z.id)||termOf(Z)!==t2)return;
+        if(slotClash(Y,Z))ok=false;
+      });
+      if(ok){out.push({y:Y,t2});break;}
+    }
+  });
+  out.sort((p,q)=>((p.t2===t)?0:1)-((q.t2===t)?0:1)||dispName(p.y).localeCompare(dispName(q.y),"fr",{sensitivity:"base"}));
+  return out;
+}
+function applyAlt(fromId,toId,t2){
+  const X=BYID[fromId],Y=BYID[toId];
+  if(!X||!Y||termsFor(Y).indexOf(t2)<0)return;
+  const m=modOf(X),r=(state.rank[fromId]==="b")?"b":"a";
+  state.rank[fromId]="c";delete state.term[fromId];delete state.mod[fromId];
+  state.rank[toId]=r;state.term[toId]=t2;
+  if(m)state.mod[toId]=m;
+  save();render();
+}
+function initAlts(){
+  const el=document.getElementById("altChk");
+  if(!el)return;
+  el.checked=state.alts!==false;
+  el.onchange=()=>{state.alts=el.checked;save();renderCal();};
+}
+function renderCal(){
+  const wrap=document.getElementById("calwrap");
+  const cf=calMarks().cf;
+  if(state.view==="all"){
+    wrap.innerHTML=`<div class="calgrid${state.cours?" narrow":""}">`+TERMS.map(t=>{
+      const n=DATA.filter(c=>inPlay(c.id)&&termOf(c)===t).reduce((a,c)=>a+c.e,0);
+      return `<div class="minical"><h3><span>${TERMHEAD[t]}</span><b>${n} cr.</b></h3>${buildCal(t,true)}</div>`;
+    }).join("")+`</div>`;
+  }else{
+    wrap.innerHTML=`<div class="cal">${buildCal(state.tab,false)}</div>`;
+  }
+  document.getElementById("cfcount").textContent=cf.length?cf.length+" conflit"+(cf.length>1?"s":""):"aucun";
+  const list=document.getElementById("cflist");
+  const dn={lun:"lun.",mar:"mar.",mer:"mer.",jeu:"jeu.",ven:"ven."};
+  if(!cf.length){
+    list.innerHTML=`<div class="empty">Aucun chevauchement.</div>`;
+  }else{
+    list.innerHTML=cf.map(x=>{
+      let alts="";
+      if(state.alts){
+        const rows=[[x.a,x.b],[x.b,x.a]].map(([X,O])=>{
+          const cand=findAlts(X,O,x.t);
+          if(!cand.length)return `<div class="altline none"><span class="altlab">Remplacer ${dispName(X)} :</span> aucune alternative compatible (même module, même crédit, sans nouveau conflit).</div>`;
+          const btns=cand.slice(0,5).map(al=>`<button class="altbtn" data-from="${X.id}" data-to="${al.y.id}" data-term="${al.t2}" title="Remplacer ${escAttr(dispName(X))} par ${escAttr(dispName(al.y))} en ${al.t2}">${dispName(al.y)} <i>${TERMSHORT[al.t2]}</i></button>`).join("");
+          return `<div class="altline"><span class="altlab">Remplacer ${dispName(X)} :</span> ${btns}${cand.length>5?`<span class="altmore">+${cand.length-5} autre${cand.length-5>1?"s":""}</span>`:""}</div>`;
+        }).join("");
+        alts=`<div class="alts">${rows}</div>`;
+      }
+      return `<div class="item">
+        <span class="tag${x.soft?" soft":""}">${dn[x.d]} ${fmt(x.s)}–${fmt(x.e)}</span>
+        <span><b>${dispName(x.a)}</b> ↔ <b>${dispName(x.b)}</b> <span style="color:#8d8679">· ${TERMSHORT[x.t]}</span>${x.soft?' <span style="color:#92400e">(un des deux est en hésitation)</span>':""}${alts}</span>
+        </div>`;
+    }).join("");
+    list.querySelectorAll("button[data-from]").forEach(b=>b.onclick=()=>applyAlt(b.dataset.from,b.dataset.to,b.dataset.term));
+  }
+  document.getElementById("legend").innerHTML=
+    [["m1","M1 · tronc commun"],["m2","M2 · orientation"],["m3","M3 · complémentaires"]]
+    .map(x=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--${x[0]})"></i>${x[1]}</span>`).join("")
+    +`<span style="margin-left:auto">hachuré = hésitation</span>`;
+}
+
+/* ---------- récaps ---------- */
+function renderTL(){
+  document.getElementById("tl").innerHTML=TERMS.map(t=>{
+    const cs=DATA.filter(c=>inPlay(c.id)&&termOf(c)===t).sort((a,b)=>(isOk(b.id)?1:0)-(isOk(a.id)?1:0));
+    const sure=cs.filter(c=>isOk(c.id)).reduce((a,c)=>a+c.e,0);
+    const may=cs.filter(c=>isMaybe(c.id)).reduce((a,c)=>a+c.e,0);
+    const body=cs.length?cs.map(c=>`<div class="it${isMaybe(c.id)?" mb":""}">
+        <span>${isMaybe(c.id)?"? ":""}${dispName(c)}</span><small>${c.e}</small></div>`).join("")
+      :`<div class="it" style="color:#a8a196"><span>—</span></div>`;
+    return `<div class="c2"><h3>${TERMSLONG[t]}</h3>${body}
+      <div class="tot"><span>${sure} crédits${may?" +"+may+" ?":""}</span>
+      <span style="color:${sure>36?"#c2410c":"#8d8679"};font-weight:400">${sure>36?"charge élevée":""}</span></div></div>`;
+  }).join("");
+}
+function renderModules(){
+  const t=totals();
+  const defs=[
+    {lbl:"M1 · tronc commun",goal:38,t:"M1",sub:()=>`${t.obl} imposés + ${t.free} au choix`},
+    {lbl:"M2 · "+(state.ori?ORI_SHORT[state.ori]:"à choisir"),goal:40,t:"M2",sub:s=>`bloc 24 : ${s.M2a}/24 · bloc 16 : ${s.M2b}/16 · interdisc. ${t.inter}/8`},
+    {lbl:"M3 · complémentaires",goal:12,t:"M3",sub:()=>""},
+    {lbl:"M4 · mémoire",goal:30,t:"M4",sub:()=>""}
+  ];
+  document.getElementById("ml").innerHTML=defs.map(d=>{
+    const key=d.t;
+    const cs=DATA.filter(c=>inPlay(c.id)&&modOf(c)===key)
+      .sort((a,b)=>((isOk(b.id)?1:0)-(isOk(a.id)?1:0))||b.e-a.e);
+    const sure=cs.filter(c=>isOk(c.id)).reduce((s,c)=>s+c.e,0);
+    const may=cs.filter(c=>isMaybe(c.id)).reduce((s,c)=>s+c.e,0);
+    const st=statusOf(sure,d.goal);
+    const ok=st==="ok"&&!(key==="M2"&&(t.sure.M2a!==24||t.sure.M2b!==16||t.inter<8));
+    const body=cs.length?cs.map(c=>`<div class="mitem${isMaybe(c.id)?" mb":""}">
+        <span>${isMaybe(c.id)?"? ":""}${dispName(c)}${key==="M2"?` <small style="color:#b3ab9f">${canM2own(c)?"24":"16"}</small>`:""}</span>
+        <span style="white-space:nowrap"><small>${TERMSHORTof(c)} </small><b>${c.e}</b></span>
+      </div>`).join(""):`<div class="mitem" style="color:#a8a196"><span>—</span></div>`;
+    return `<div class="c2"><h3>${d.lbl}</h3>${body}
+      <div class="mtot"><span>${sure} / ${d.goal}</span>
+      <span style="color:${ok?"#15803d":"#c2410c"};font-weight:400">${ok?"✓"+(sure>d.goal?" +"+(sure-d.goal):""):(sure<d.goal?"manque "+(d.goal-sure):(sure-d.goal-TOL)+" de trop")}${may?" +"+may+" ?":""}</span></div>
+      <div class="subtot">${d.sub(t.sure)}</div></div>`;
+  }).join("");
+}
+
+/* ---------- onglets / vues ---------- */
+function renderTabs(){
+  const el=document.getElementById("tabs");
+  el.innerHTML=TERMS.map(t=>{
+    const n=DATA.filter(c=>inPlay(c.id)&&termOf(c)===t).reduce((a,c)=>a+c.e,0);
+    return `<button data-tab="${t}" class="${state.tab===t?"on":""}">${TERMSHORT[t]}${n?`<span class="n">· ${n}</span>`:""}</button>`;
+  }).join("");
+  el.style.display=state.view==="all"?"none":"flex";
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    state.tab=b.dataset.tab;save();renderTabs();renderCal();});
+}
+function initViews(){
+  const btns=document.querySelectorAll("#vswitch button");
+  const sync=()=>btns.forEach(b=>b.classList.toggle("on",b.dataset.view===state.view));
+  btns.forEach(b=>b.onclick=()=>{state.view=b.dataset.view;save();sync();renderTabs();renderCal();});
+  sync();
+}
+function initOri(){
+  const el=document.getElementById("oriseg");
+  const sync=()=>{
+    el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.ori===state.ori));
+    el.classList.toggle("need",!state.ori);
+    document.getElementById("orihint").textContent=state.ori?ORI_LONG[state.ori]:"— à choisir";
+  };
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>setOri(b.dataset.ori));
+  sync();
+}
+function initSearch(){
+  const q=document.getElementById("q"),qc=document.getElementById("qc");
+  const sync=()=>{qc.style.display=q.value?"block":"none";};
+  q.oninput=()=>{query=q.value;sync();renderPicker();};
+  q.onkeydown=e=>{if(e.key==="Escape"){q.value="";query="";sync();renderPicker();}};
+  qc.onclick=()=>{q.value="";query="";sync();renderPicker();q.focus();};
+}
+function initSort(){
+  const el=document.getElementById("sortSel");
+  if(!el)return;
+  el.value=state.sort;
+  el.onchange=()=>{state.sort=el.value==="mod"?"mod":"az";save();renderPicker();};
+}
+function initPickerToggle(){
+  document.getElementById("hidePicker").onclick=()=>{state.cours=false;save();render();};
+  document.getElementById("showPicker").onclick=()=>{state.cours=true;save();render();};
+}
+function initHelp(){
+  const m=document.getElementById("modal");
+  const close=()=>{
+    const cb=document.getElementById("mNever");
+    if(!cb||cb.checked)state.helpSeen=true;
+    m.classList.add("hide");save();
+  };
+  document.getElementById("mClose").onclick=close;
+  document.getElementById("helpBtn").onclick=()=>{
+    const cb=document.getElementById("mNever");if(cb)cb.checked=state.helpSeen;
+    m.classList.remove("hide");
+  };
+  m.onclick=e=>{if(e.target===m)close();};
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!m.classList.contains("hide"))close();
+  });
+  if(state.helpSeen)m.classList.add("hide");else m.classList.remove("hide");
+}
+
+function initReset(){
+  document.getElementById("resetBtn").onclick=()=>{
+    if(!confirm("Tout remettre à zéro : les cours cochés, les hésitations, les cours écartés, les renommages, les semestres et le choix d’orientation ?"))return;
+    state=fresh("");
+    try{localStorage.removeItem(KEY);}catch(e){}
+    query="";
+    const q=document.getElementById("q");
+    if(q)q.value="";
+    const qc=document.getElementById("qc");
+    if(qc)qc.style.display="none";
+    save();
+    initViews();initOri();initSort();initAlts();
+    render();
+    document.getElementById("modal").classList.remove("hide");
+  };
+}
+
+/* ---------- export ---------- */
+function buildPrintDoc(){
+  const pv=state.view,pc=state.cours;
+  state.view="all";state.cours=false;
+  renderTabs();renderCal();renderTL();renderModules();
+  const cal=document.getElementById("calwrap").innerHTML;
+  const leg=document.getElementById("legend").innerHTML;
+  state.view=pv;state.cours=pc;renderTabs();renderCal();
+  const stats=document.getElementById("stats").innerHTML;
+  const cfc=document.getElementById("cfcount").textContent;
+  const conf=document.getElementById("cflist").innerHTML;
+  const chk=document.getElementById("chklist").innerHTML;
+  const tl=document.getElementById("tl").innerHTML;
+  const ml=document.getElementById("ml").innerHTML;
+  const css=document.querySelector("style").textContent;
+  const logoEl=document.querySelector(".unilogo");
+  const logo=logoEl?logoEl.outerHTML:"";
+  const footEl=document.querySelector(".foot");
+  const foot=footEl?footEl.outerHTML:"";
+  const d=new Date().toLocaleDateString("fr-CH",{day:"2-digit",month:"long",year:"numeric"});
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Horaire MSc SF</title>
+<style>${css}</style>
+<style>
+@page{size:A4 landscape;margin:0}
+html,body{background:#fff;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:none;padding:0 12mm;display:block}
+header.top{margin:10mm 0 6mm;border:none;padding:0}
+h1{font-size:15px;margin:0}
+.eyebrow{margin-bottom:2mm}
+.sub,.pbtn,.tabs,.vswitch,.sb,.picker,#pickPanel,.bar,.panel>.hd,details.notes,.orirow,.hint{display:none!important}
+.cols,#calcol{display:block}
+.calgrid,.calgrid.narrow{display:grid;grid-template-columns:repeat(2,1fr)!important;gap:6mm}
+.minical{break-inside:avoid}
+.minical .cal-head{grid-template-columns:22px repeat(5,1fr)}
+.minical .cal-body{grid-template-columns:22px repeat(5,1fr);height:200px}
+.minical .tick{width:20px;font-size:7px}
+.minical .blk b{font-size:8.2px;-webkit-line-clamp:3}
+.legend{display:flex;gap:10px;font-size:9px;margin-top:3mm;align-items:center}
+.page2{break-before:page;padding:10mm 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 6mm}
+.sc{padding:6px 8px}.sc .v{font-size:15px}
+.panel.conf{margin-bottom:5mm;border:1px solid #ddd}
+.conf .item{padding:5px 9px;font-size:10.5px}
+.secttl{margin:5mm 0 2mm}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tl .c2{break-inside:avoid;padding:7px 8px}
+</style></head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">${logo}<span class="bsep"></span><div class="eyebrow">École des sciences criminelles — ${d}</div></div>
+    <h1>MSc en science forensique — orientation ${ORI_LONG[state.ori]}</h1>
+  </header>
+  ${cal}
+  <div class="legend">${leg}</div>
+  <div class="page2">
+    <div class="stats">${stats}</div>
+    <div class="secttl">Chevauchements <span>— ${cfc}</span></div>
+    <div class="panel conf">${conf}</div>
+    <div class="secttl">Contrôles du plan</div>
+    <div class="panel conf">${chk}</div>
+    <div class="secttl">Semestre par semestre</div>
+    <div class="tl">${tl}</div>
+    <div class="secttl">Module par module <span>— pour vérifier le calcul à la main</span></div>
+    <div class="tl">${ml}</div>
+    ${foot}
+  </div>
+</div></body></html>`;
+}
+function exportPDF(){
+  const html=buildPrintDoc();
+  const w=window.open("","_blank");
+  if(!w){alert("Autorise les fenêtres pop-up pour exporter, ou utilise Ctrl+P.");return;}
+  w.document.open();w.document.write(html);w.document.close();
+  w.focus();
+  setTimeout(()=>{try{w.print();}catch(e){}},500);
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  renderStats();renderPicker();renderTabs();renderCal();renderTL();renderModules();renderChecks();
+  document.getElementById("pickPanel").style.display=state.cours?"":"none";
+  document.getElementById("cols").classList.toggle("nopick",!state.cours);
+  document.getElementById("showPicker").style.display=state.cours?"none":"inline-flex";
+}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let query="";
+load();
+initOri();initViews();initSearch();initSort();initAlts();initPickerToggle();initReset();initHelp();
+document.getElementById("pdfBtn").onclick=exportPDF;
+/* ?ori=cc|id|num  ?view=week|all  ?q=... */
+(function(){
+  const p=new URLSearchParams(location.search);
+  const o=p.get("ori");
+  if(o&&ORI_SHORT[o]){state.ori=o;state.mod={};}
+  const v=p.get("view");
+  if(v==="week"||v==="all")state.view=v;
+  const q0=p.get("q");
+  if(q0){query=q0;const el=document.getElementById("q");if(el)el.value=q0;
+    const qc=document.getElementById("qc");if(qc)qc.style.display="block";}
+})();
+initOri();initViews();
+render();
+window.__buildPrintDoc=buildPrintDoc;
+</script>
+</body>
+</html>
