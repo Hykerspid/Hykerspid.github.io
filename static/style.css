@@ -27,7 +27,9 @@ section[id] {
 
 #about h3,
 #education .container > h3,
-#contact h3 {
+#contact h3,
+#list-page > h2,
+#single .title > h1 {
     position: relative;
     font-size: clamp(1.55rem, 2.6vw, 2.05rem) !important;
     font-weight: 600;
@@ -40,7 +42,9 @@ section[id] {
 
 #about h3::after,
 #education .container > h3::after,
-#contact h3::after {
+#contact h3::after,
+#list-page > h2::after,
+#single .title > h1::after {
     content: "";
     position: absolute;
     left: 50%;
@@ -280,4 +284,74 @@ footer {
 #backToTop:hover {
     border-color: var(--primary-color);
     color: var(--primary-color);
+}
+
+/* ---------- Blog : liste ---------- */
+
+#list-page .row {
+    justify-content: center;
+}
+
+#list-page .card {
+    border-radius: 18px;
+    background-color: var(--secondary-color) !important;
+    border: 1px solid var(--v2-border) !important;
+    box-shadow: 0 6px 24px var(--v2-shadow) !important;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#list-page .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 16px 38px var(--v2-shadow-hover) !important;
+}
+
+#list-page .card-body {
+    background-color: transparent !important;
+}
+
+#list-page .card-title {
+    color: var(--text-color) !important;
+}
+
+#list-page .card-text {
+    color: var(--text-secondary-color) !important;
+}
+
+#list-page .post-footer {
+    border-top: 1px solid var(--v2-border);
+    color: var(--text-secondary-color);
+}
+
+#list-page .post-footer .btn {
+    border-radius: 999px !important;
+}
+
+/* ---------- Blog : article ---------- */
+
+#single #topScroll {
+    display: none !important;
+}
+
+#single .title .text-center {
+    color: var(--text-secondary-color);
+    font-size: 0.95rem;
+}
+
+#single .page-content {
+    line-height: 1.8;
+    font-size: 1.02rem;
+}
+
+#single aside {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--v2-border);
+    box-shadow: 0 6px 24px var(--v2-shadow);
+}
+
+#single aside h5 {
+    color: var(--text-color) !important;
+    font-size: 0.95rem;
+    font-weight: 600;
 }

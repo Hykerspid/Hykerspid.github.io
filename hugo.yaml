@@ -13,13 +13,23 @@ languages:
     languageName: "Français"
     weight: 1
     menu:
-      main: []
+      main:
+        - identifier: blog
+          name: "Ressources"
+          title: "Ressources"
+          url: "/blog/"
+          weight: 2
   en:
     languageName: "English"
     weight: 2
-    contentDir: "content"
+    contentDir: "content/en"
     menu:
-      main: []
+      main:
+        - identifier: blog
+          name: "Resources"
+          title: "Resources"
+          url: "/en/blog/"
+          weight: 2
     params:
       navbar:
         brandName: "S.Gurtner"
@@ -422,7 +432,7 @@ params:
 
   footer:
     recentPosts:
-      path: "blogs"
+      path: "blog"
       count: 3
       title: Recent Posts
       enable: false
@@ -448,10 +458,7 @@ params:
 
   # For translations
   terms:
-    read: "Read"
-    toc: "Table Of Contents"
     copyright: "Steven Gurtner"
-    emailText: "Check out this site"
 
   datesFormat:
     article: "Jan 2, 2006"
