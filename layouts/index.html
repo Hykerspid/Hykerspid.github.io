@@ -8,7 +8,7 @@
 {{ end }}
 
 {{ define "title" }}
-{{ .Site.Title }}
+{{ .Site.Params.tabTitle | default .Site.Title }}
 {{ end }}
 
 {{ define "main" }}

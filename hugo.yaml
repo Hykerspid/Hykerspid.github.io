@@ -1,6 +1,6 @@
 baseURL: "https://sgurtner.ch"
 languageCode: "en-us"
-title: "S.Gurtner"
+title: "Steven Gurtner"
 theme: hugo-profile
 
 # Multilingual configuration
@@ -31,6 +31,7 @@ languages:
           url: "/en/blog/"
           weight: 2
     params:
+      tabTitle: "Steven Gurtner — Digital Forensic Science"
       navbar:
         brandName: "S.Gurtner"
       hero:
@@ -149,9 +150,10 @@ Menus:
 
 params:
   title: "S.Gurtner"
+  tabTitle: "Steven Gurtner — Science forensique numérique"
   description: "Steven Gurtner — sciences criminelles, enquêtes numériques, parcours et projets personnels."
   # staticPath: ""  # The path to serve the static files from
-  favicon: "/fav.png"
+  favicon: "/favicon.ico"
   customCSS: true
 
   # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
