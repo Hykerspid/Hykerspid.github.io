@@ -208,9 +208,8 @@ details.notes ul{padding-left:18px}
 details.notes code{background:#f4f0e9;padding:1px 4px;border-radius:3px;font-size:11px}
 /* ---- en-tête / orientation ---- */
 .brand{display:flex;align-items:center;gap:11px}
-header.top{display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:start}
+header.top{display:grid;grid-template-columns:1fr;align-items:start}
 header.top>.brand{grid-column:1;grid-row:1}
-header.top>.unilogo{grid-column:2;grid-row:1;justify-self:end;height:26px;width:auto;display:block;margin-top:2px}
 header.top>.sub{grid-column:1/-1;grid-row:2}
 header.top>.orirow{grid-column:1/-1;grid-row:3}
 .foot{margin:20px 0 10px;padding-top:11px;border-top:1px solid var(--line);font-size:10.5px;color:#8d8679;line-height:1.55}
@@ -285,7 +284,6 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
       <h1>Planificateur de master en science forensique</h1>
     </div>
   </div>
-  <svg class="unilogo" viewBox="0 0 659.7 223.6" role="img" aria-label="Université de Lausanne"><path fill="#191817" d="M632.5,223.6c7.8,0,14.3-2.5,19.5-7.6,5.1-5,7.7-11.5,7.7-19.3s-2.6-14.3-7.7-19.3-11.6-7.6-19.5-7.6-14.1,2.5-19.2,7.6c-5.1,5-7.7,11.5-7.7,19.3s2.6,14.3,7.7,19.3,11.5,7.6,19.2,7.6M527.3,50.2v169.8h47.9V0h-59.9c-8,0-12,3.9-12,11.8v9.7c0,7,3.2,11.6,9.7,13.8l4.3,1.3c6.7,2,10,6.6,10,13.6M429.2,47.9h47.9V0h-47.9v47.9ZM429.2,120.4v99.6h47.9V69.9h-59.9c-8,0-12,4-12,12v9.7c0,7,3.2,11.5,9.7,13.6l4.6,1.3c6.5,2.4,9.7,7,9.7,13.8M239.2,120.4v99.6h47.9v-90.1c0-7.3,2-13.1,5.9-17.4,3.9-4.3,9.3-6.4,16.1-6.4s12.2,2.1,16.1,6.4c3.9,4.3,5.9,10.1,5.9,17.4v90.1h47.9v-96.8c0-17.6-4.6-31.5-14-41.9-9.3-10.3-21.8-15.5-37.5-15.5s-19.1,2.3-26.6,6.8c-7.5,4.5-13.5,11.1-17.9,19.6v-22.3h-55.8c-8,0-12,4-12,12v9.7c0,7,3.2,11.5,9.7,13.6l4.4,1.3c6.7,2.2,10,6.8,10,13.8M106,223.6c16.7,0,31.3-3,43.7-9.1,12.4-6.1,21.9-14.7,28.4-26,6.6-11.3,9.9-24.6,9.9-39.9V20h-47.9v126c0,10.8-3,19.2-9.1,25.4-6.1,6.1-14.3,9.2-24.7,9.2s-18.7-3.1-24.7-9.2-9.1-14.6-9.1-25.4V20H12c-8,0-12,4-12,12v9.7c0,6.7,3.2,11.2,9.7,13.6l4.4,1.3c6.7,2,10,6.6,10,13.6v78.4c0,15.4,3.3,28.7,9.9,39.9,6.6,11.3,16,19.9,28.4,26,12.4,6.1,26.9,9.1,43.7,9.1"/></svg>
   <div class="sub">✓ je prends · ? j’hésite · ✕ j’écarte — un clic sur le nom d’un cours le renomme (Entrée pour valider, vide pour revenir au nom d’origine).</div>
   <div class="orirow">
     <span class="olbl">Orientation</span>
@@ -366,7 +364,6 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
   <p><b>Non donné en 2026-2027 :</b> Datation et chronologie, COIL, Network and Cloud Forensic, Psychologie sociale, Penetration of Web Sites, les pratiques avancées d’identification physique et de criminalistique chimique, Epistémologie, Protein MS. <b>Droit pénal informatique</b> n’est donné qu’au printemps 2028.</p>
   <p><b>Sources.</b> Plan d’études MSc SF 2026-2027 (PDF ESC, 3 orientations) + grille horaire officielle <code>applicationspub.unil.ch</code> (étape 33623), relevée le 11.12.2026 : 743 séances du 14.09.2026 au 04.06.2027.</p>
   <p><b>Horaires.</b> Pour la cuvée 2026-2027, le schéma hebdomadaire est réel. Pour les années suivantes il n’est pas publié : l’outil reconduit le même jour, la même heure et la même salle, ce qui reste une hypothèse de travail à recontrôler chaque septembre.</p>
-  <p><b>Logo.</b> Le logotype UNIL en tête est le fichier officiel publié par l’UNIL (<code>unil.ch/modules/refonte-assets/images/unil-logo.svg</code>), embarqué en clair dans la page.</p>
 </details>
 
 <div class="modal hide" id="modal">
@@ -375,7 +372,7 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
     <p class="mintro">Trois étapes, et l’outil tient les comptes à ta place.</p>
     <ol class="msteps">
       <li><b>Choisis ton orientation</b> — CC, ID physique ou Num, en haut à gauche, ça influence le décompte des crédits.</li>
-      <li><b>Coche tes cours</b> — ✓ je prends, ? j’hésite, ✕ j’écarte. Les quatre cours obligatoires sont déjà cochés : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2, et les Conférences dans le semestre de ton choix. Pour les autres cours, choisis le semestre et, selon le cas, le module associé : M1, M2 ou M3.</li>
+      <li><b>Coche tes cours</b> — ✓ je prends, ? j’hésite, ✕ j’écarte. Les quatre cours obligatoires sont déjà cochés : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2, et les Conférences dans le semestre de ton choix. Le mémoire de master (M4, 30 crédits) l’est aussi d’office. Pour les autres cours, choisis le semestre et, selon le cas, le module associé : M1, M2 ou M3.</li>
       <li><b>Lis les compteurs</b> — ils passent au vert quand le module est rempli. <i>Chevauchements</i> et <i>Contrôles du plan</i> montrent si quelque chose bloque. En cas de chevauchement, des <b>alternatives</b> compatibles (même module, même nombre de crédits, sans nouveau conflit) sont proposées sous le conflit : un clic échange le cours. La case « proposer des alternatives » les masque si tu préfères. ⤓ PDF sort l’horaire complet.</li>
     </ol>
     <p class="mnote">Tout reste dans ton navigateur, fonctionne hors-ligne. <code>⟲ Réinitialiser</code> efface toutes les sélections.</p>
@@ -528,7 +525,7 @@ const MODTIP={M1:"M1 — tronc commun (38 crédits)",M2:"M2 — approfondissemen
 const TOL=5,KEY="mscsf_generique_v1";
 
 /* ---------- état ---------- */
-function fresh(ori){const rank={};OBLIG.forEach(id=>{if(!BYID[id]||!BYID[id].off)rank[id]="a";});
+function fresh(ori){const rank={};OBLIG.concat(["memoire"]).forEach(id=>{if(!BYID[id]||!BYID[id].off)rank[id]="a";});
   return {ori:ori||"",tab:"A1",rank,mod:{},term:{},name:{},openNo:false,cours:true,view:"all",sort:"az",alts:true,helpSeen:false};}
 let state=fresh("");
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
@@ -538,7 +535,7 @@ function load(){
     const o=JSON.parse(raw);
     state=fresh((o.ori&&ORI_SHORT[o.ori])?o.ori:"");
     state.tab=TERMS.indexOf(o.tab)>=0?o.tab:"A1";
-    state.rank=o.rank||{};state.mod=o.mod||{};state.term=o.term||{};
+    state.rank=o.rank||{};if(state.rank.memoire===undefined)state.rank.memoire="a";state.mod=o.mod||{};state.term=o.term||{};
     state.name=o.name||{};state.openNo=!!o.openNo;
     state.view="all";state.cours=o.cours!==false;state.helpSeen=!!o.helpSeen;
     state.sort=o.sort==="mod"?"mod":"az";
@@ -1119,8 +1116,6 @@ function buildPrintDoc(){
   const tl=document.getElementById("tl").innerHTML;
   const ml=document.getElementById("ml").innerHTML;
   const css=document.querySelector("style").textContent;
-  const logoEl=document.querySelector(".unilogo");
-  const logo=logoEl?logoEl.outerHTML:"";
   const footEl=document.querySelector(".foot");
   const foot=footEl?footEl.outerHTML:"";
   const d=new Date().toLocaleDateString("fr-CH",{day:"2-digit",month:"long",year:"numeric"});
@@ -1154,7 +1149,7 @@ h1{font-size:15px;margin:0}
 </style></head><body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"></span><div class="eyebrow">École des sciences criminelles — ${d}</div></div>
+    <div class="brand"><div class="eyebrow">École des sciences criminelles — ${d}</div></div>
     <h1>MSc en science forensique — orientation ${ORI_LONG[state.ori]}</h1>
   </header>
   ${cal}
