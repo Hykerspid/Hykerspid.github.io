@@ -31,7 +31,6 @@ languages:
           url: "/en/blog/"
           weight: 2
     params:
-      tabTitle: "Steven Gurtner — Digital Forensic Science"
       navbar:
         brandName: "S.Gurtner"
       hero:
@@ -150,7 +149,6 @@ Menus:
 
 params:
   title: "S.Gurtner"
-  tabTitle: "Steven Gurtner — Science forensique numérique"
   description: "Steven Gurtner — sciences criminelles, enquêtes numériques, parcours et projets personnels."
   # staticPath: ""  # The path to serve the static files from
   favicon: "/favicon.ico"
