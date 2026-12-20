@@ -313,6 +313,7 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
       <select class="mini" id="sortSel" title="Ordre de la liste des cours">
         <option value="az">A → Z</option>
         <option value="mod">Par module</option>
+        <option value="choix">Par choix</option>
       </select>
     </div>
     <div class="picker" id="rows"></div>
@@ -538,7 +539,7 @@ function load(){
     state.rank=o.rank||{};if(state.rank.memoire===undefined)state.rank.memoire="a";state.mod=o.mod||{};state.term=o.term||{};
     state.name=o.name||{};state.openNo=!!o.openNo;
     state.view="all";state.cours=o.cours!==false;state.helpSeen=!!o.helpSeen;
-    state.sort=o.sort==="mod"?"mod":"az";
+    state.sort=o.sort==="mod"?"mod":(o.sort==="choix"?"choix":"az");
     state.alts=o.alts!==false;
   }catch(e){state=fresh("num");}
 }
@@ -747,6 +748,17 @@ function renderPicker(){
       const sum=all.filter(c=>isOk(c.id)).reduce((a,c)=>a+c.e,0);
       html+=`<div class="grp"><div class="gh"><span>Tous les cours</span><span class="tot">${sum} / 120 crédits</span></div>\n        ${all.map(row).join("")}</div>`;
     }
+  }else if(state.sort==="choix"){
+    const allElig=DATA.filter(c=>groups().some(g=>modOf(c)===g.k&&g.f(c))&&hit(c));
+    nHit+=allElig.length;
+    const BK=[["a","✓ Validés"],["b","? Hésitations"],["u","Sans choix"],["c","✕ Écartés"]];
+    BK.forEach(([k,lbl])=>{
+      const list=allElig.filter(c=>(state.rank[c.id]||"u")===k)
+        .sort((a,b)=>dispName(a).localeCompare(dispName(b),"fr",{sensitivity:"base"}));
+      if(!list.length)return;
+      const sum=list.reduce((a,c)=>a+c.e,0);
+      html+=`<div class="grp"><div class="gh"><span>${lbl} (${list.length})</span><span class="tot">${sum} crédits</span></div>\n        ${list.map(row).join("")}</div>`;
+    });
   }else{
     gList.forEach(x=>{
       const g=x.g,all=x.all;
@@ -762,7 +774,7 @@ function renderPicker(){
   }
   const noAll=DATA.filter(c=>isNo(c.id)),no=noAll.filter(hit);
   nHit+=no.length;
-  if(no.length){
+  if(state.sort!=="choix"&&no.length){
     const openNo=q?true:state.openNo;
     html+=`<div class="grp"><div class="gh"><span>Écartés (${noAll.length})</span>
       <span class="tot" id="toggleNo" style="cursor:pointer;color:#8d8679">${openNo?"masquer":"afficher"}</span></div>
@@ -1059,7 +1071,7 @@ function initSort(){
   const el=document.getElementById("sortSel");
   if(!el)return;
   el.value=state.sort;
-  el.onchange=()=>{state.sort=el.value==="mod"?"mod":"az";save();renderPicker();};
+  el.onchange=()=>{state.sort=el.value==="mod"?"mod":(el.value==="choix"?"choix":"az");save();renderPicker();};
 }
 function initPickerToggle(){
   document.getElementById("hidePicker").onclick=()=>{state.cours=false;save();render();};
