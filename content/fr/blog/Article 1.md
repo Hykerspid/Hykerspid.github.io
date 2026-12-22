@@ -1,27 +1,11 @@
 ---
-title: Article 1
-date: 2026-12-18
-description: Article de test
-tags:
-  - Test
+title: Bienvenue
+description: Bienvenue
+date: 2026-12-01
 toc: false
 ---
 
-# Titre
+# Titre vide
 ---
 
-Corps du texte.
-
-## Sous-titre
-
-```
-touch new-article.html
-```
-
-
-- Première ligne
-- 2ème
-- Dernière ligne
-
-
-Fin.
+Rien ici pour le moment.

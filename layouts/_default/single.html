@@ -23,7 +23,7 @@
                 {{ .Params.author }}
                 <small>|</small>
               {{ end }}
-              {{ .Date | time.Format (":date_medium" | default "Jan 2, 2006") }}
+              {{ .Date | time.Format "January 2006" }}
 
               {{ if or (.Site.Params.singlePages.readTime.enable | default true) (.Params.enableReadingTime) }}
               <span id="readingTime">
