@@ -162,6 +162,13 @@ select.mini{font:inherit;font-size:10.5px;padding:2px 4px;border:1px solid #ddd7
   font-size:7.4px;line-height:1.12;letter-spacing:-.15px;word-break:normal;overflow-wrap:normal;max-height:none;white-space:normal}
 .minical .blk span,.minical .blk em{display:none}
 .minical .tagc{width:4px;height:4px;top:2px;right:2px}
+.noslot{padding:6px 9px;border-top:1px solid var(--line);background:#fdfcfa;font-size:10px;color:#6b665e;line-height:1.45}
+.noslot b{display:block;font-size:9.2px;font-weight:600;color:#8d8679;margin-bottom:2px;letter-spacing:.01em}
+.noslot span{display:inline-block}
+.noslot i{font-style:normal;color:#a8a196;font-size:9px}
+.minical .noslot{padding:4px 6px;font-size:8.4px;line-height:1.35}
+.minical .noslot b{font-size:7.8px;line-height:1.25;margin-bottom:1px}
+.minical .noslot i{font-size:7.6px}
 
 /* ---- conflits ---- */
 .conf{margin-top:14px}
@@ -206,8 +213,11 @@ details.notes summary{font-size:11px;letter-spacing:.1em;text-transform:uppercas
 details.notes p,details.notes li{font-size:12.2px;color:#4a453d;line-height:1.55}
 details.notes ul{padding-left:18px}
 details.notes code{background:#f4f0e9;padding:1px 4px;border-radius:3px;font-size:11px}
+details.notes a{color:var(--accent);text-decoration:underline;text-decoration-color:#c7c2f5;text-underline-offset:2px;word-break:break-word}
+details.notes a:hover{text-decoration-color:var(--accent)}
 /* ---- en-tête / orientation ---- */
-.brand{display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:flex-start;gap:11px}
+.ver{flex:none;margin-left:auto;margin-top:2px;display:inline-block;font-size:10px;letter-spacing:.02em;color:#8d8679;background:#f6f2ea;border:1px solid var(--line);border-radius:5px;padding:2px 7px;line-height:1.45;white-space:nowrap}
 header.top{display:grid;grid-template-columns:1fr;align-items:start}
 header.top>.brand{grid-column:1;grid-row:1}
 header.top>.sub{grid-column:1/-1;grid-row:2}
@@ -283,6 +293,7 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
       <div class="eyebrow">École des sciences criminelles · Université de Lausanne</div>
       <h1>Planificateur de master en science forensique</h1>
     </div>
+    <div class="ver" title="Horaires et plan d’études de l’année académique 2026-2027, relevés en décembre 2026 ; à recontrôler avant chaque rentrée.">Version décembre 2026</div>
   </div>
   <div class="sub">✓ je prends · ? j’hésite · ✕ j’écarte — un clic sur le nom d’un cours le renomme (Entrée pour valider, vide pour revenir au nom d’origine).</div>
   <div class="orirow">
@@ -363,8 +374,13 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
   <p><b>M4 — mémoire, 30 crédits</b>, au printemps de la 2<sup>e</sup> année.</p>
   <p><b>Semestres.</b> A1 = automne 1<sup>re</sup> année, P1 = printemps 1<sup>re</sup> année, A2 et P2 pour la 2<sup>e</sup> année. Chaque cours ne peut être placé que dans un semestre de la saison où le plan le donne : un cours d’automne en A1 ou A2, un cours de printemps en P1 ou P2, un cours annuel dans les quatre. L’année 1 ou 2 reste libre ; seuls Cas complexes, Causes d’incendie, Expertise en écritures, Malware, Network &amp; Cloud, Information security et le mémoire sont annoncés en 2<sup>e</sup> année par le plan. Les cours obligatoires sont fixés par l’outil : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2 ; les Conférences restent libres entre les quatre semestres.</p>
   <p><b>Non donné en 2026-2027 :</b> Datation et chronologie, COIL, Network and Cloud Forensic, Psychologie sociale, Penetration of Web Sites, les pratiques avancées d’identification physique et de criminalistique chimique, Epistémologie, Protein MS. <b>Droit pénal informatique</b> n’est donné qu’au printemps 2028.</p>
-  <p><b>Sources.</b> Plan d’études MSc SF 2026-2027 (PDF ESC, 3 orientations) + grille horaire officielle <code>applicationspub.unil.ch</code> (étape 33623), relevée le 11.12.2026 : 743 séances du 14.09.2026 au 04.06.2027.</p>
-  <p><b>Horaires.</b> Pour la cuvée 2026-2027, le schéma hebdomadaire est réel. Pour les années suivantes il n’est pas publié : l’outil reconduit le même jour, la même heure et la même salle, ce qui reste une hypothèse de travail à recontrôler chaque septembre.</p>
+  <p><b>Sources primaires.</b></p>
+  <ul>
+    <li><a href="https://www.unil.ch/files/live/sites/esc/files/2_ecole/2_2_cadre_legal/plans_etudes/2026_plan_msc_sf.pdf" target="_blank" rel="noopener">Plan d’études MSc SF 2026-2027 (PDF, ESC-UNIL)</a> — structure des modules, crédits et semestres des trois orientations.</li>
+    <li>Grilles horaires officielles 2026-2027 (<code>applicationspub.unil.ch</code>), une par orientation : <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=10&amp;etape_33622=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33622&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">criminalistique chimique (étape 33622)</a> · <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=9&amp;etape_33621=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33621&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">identification physique (étape 33621)</a> · <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=9&amp;etape_33623=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33623&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">investigation et identification numériques (étape 33623)</a>.</li>
+    <li>Dépouillement du 11.12.2026 : grille de l’étape 33623 (Num), 743 séances du 14.09.2026 au 04.06.2027.</li>
+  </ul>
+  <p><b>Horaires.</b> Pour la cuvée 2026-2027, le schéma hebdomadaire est réel. Pour les années suivantes il n’est pas publié : l’outil reconduit le même jour, la même heure et la même salle, ce qui reste une hypothèse de travail à recontrôler chaque septembre. <b>Version décembre 2026</b> : ne pas s’appuyer sur ces horaires pour 2027-2028 sans vérifier les grilles officielles.</p>
 </details>
 
 <div class="modal hide" id="modal">
@@ -384,7 +400,7 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
   </div>
 </div>
 
-<div class="foot">Outil personnel développé par Steven Gurtner - sans lien officiel avec l’Université de Lausanne ni l’École des sciences criminelles. Aucune garantie d’exactitude : seules les décisions du secrétariat de l’ESC et le règlement d’études font foi.</div>
+<div class="foot">Outil personnel mis au point par Steven Gurtner - sans lien officiel avec l’Université de Lausanne ni l’École des sciences criminelles. Version décembre 2026 : horaires et plan d’études de l’année 2026-2027, à recontrôler à chaque semestre. Aucune garantie d’exactitude : seules les décisions du secrétariat de l’ESC et le règlement d’études font foi.</div>
 
 </div>
 
@@ -451,8 +467,7 @@ const DATA=[
 {id:"media",n:"Media security (EPFL)",s:"Media security",e:6,t:"Ebrahimi",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],
  slots:[["lun","12:15","15:00","C","hors UNIL"]],note:"EPFL — modalités selon l’institution."},
 {id:"imagerie",n:"Imagerie forensique avancée",s:"Imagerie forensique",e:4,t:"Voisard / Daudigny",ev:"Valid. notée",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["P"],
- slots:[["mar","10:00","12:00","C","Batochime/6209"],["mar","13:00","17:00","TP","Batochime/6209"]],
- note:"6 h de présence hebdo pour 4 ECTS — le poste le plus coûteux en temps du plan."},
+ slots:[["mar","10:00","12:00","C","Batochime/6209"],["mar","13:00","17:00","TP","Batochime/6209"]]},
 {id:"criminfo",n:"Criminalité informatique et cybercriminalité : études de cas",s:"Cybercriminalité (cas)",e:3,t:"Nicolet / Müller",ev:"Oral",m2:[],pool:0,pa:0,m3:["id","num"],saison:["P"],
  slots:[["mar","13:00","17:00","C","Amphipôle/315"]]},
 {id:"statbay",n:"Introduction à la statistique bayésienne",s:"Statistique bayésienne",e:3,t:"Bozza",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["P"],
@@ -901,7 +916,10 @@ function buildCal(term,compact){
     });
     body+=`<div class="col">${cells}</div>`;
   });
-  return `<div class="cal-head">${head}</div><div class="cal-body">${body}</div>`;
+  const noslot=DATA.filter(c=>inPlay(c.id)&&termOf(c)===term&&(!c.slots||!c.slots.length));
+  const ns=noslot.length?`<div class="noslot"><b>Sans horaire — pris en compte, aucune heure prévue ou confirmée</b>`+
+    noslot.map(c=>`<span title="${String(c.n).replace(/"/g,"&quot;")}">${dispName(c)} <i>${c.e} cr.</i></span>`).join(" · ")+`</div>`:"";
+  return `<div class="cal-head">${head}</div><div class="cal-body">${body}</div>${ns}`;
 }
 /* ---------- alternatives de cours ---------- */
 const escAttr=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -1002,8 +1020,7 @@ function renderTL(){
         <span>${isMaybe(c.id)?"? ":""}${dispName(c)}</span><small>${c.e}</small></div>`).join("")
       :`<div class="it" style="color:#a8a196"><span>—</span></div>`;
     return `<div class="c2"><h3>${TERMSLONG[t]}</h3>${body}
-      <div class="tot"><span>${sure} crédits${may?" +"+may+" ?":""}</span>
-      <span style="color:${sure>36?"#c2410c":"#8d8679"};font-weight:400">${sure>36?"charge élevée":""}</span></div></div>`;
+      <div class="tot"><span>${sure} crédits${may?" +"+may+" ?":""}</span></div></div>`;
   }).join("");
 }
 function renderModules(){
@@ -1163,6 +1180,7 @@ h1{font-size:15px;margin:0}
   <header class="top">
     <div class="brand"><div class="eyebrow">École des sciences criminelles — ${d}</div></div>
     <h1>MSc en science forensique — orientation ${ORI_LONG[state.ori]}</h1>
+    <div class="ver">Version décembre 2026</div>
   </header>
   ${cal}
   <div class="legend">${leg}</div>
