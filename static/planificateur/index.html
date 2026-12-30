@@ -168,6 +168,8 @@ select.mini{font:inherit;font-size:10.5px;padding:2px 4px;border:1px solid #ddd7
 .noslot i{font-style:normal;color:#a8a196;font-size:9px}
 .minical .noslot{padding:4px 6px;font-size:8.4px;line-height:1.35}
 .minical .noslot b{font-size:7.8px;line-height:1.25;margin-bottom:1px}
+.noslot.nodisp{background:#fcf6f5}
+.noslot.nodisp b{color:#9a5b52}
 .minical .noslot i{font-size:7.6px}
 
 /* ---- conflits ---- */
@@ -282,6 +284,22 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
 .choose .cbtns{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
 .choose .cbtns button{padding:8px 16px;font-size:12px}
 .choose .chint{font-size:10.5px;color:#a8a196;line-height:1.5;margin:0}
+
+/* ---- confort mobile (priorité desktop conservée) ---- */
+@media (max-width:760px){
+  .wrap{padding:14px 12px 56px}
+  .ver{font-size:9.5px}
+  .l1 .nm{font-size:13.2px}
+  .rk button{width:30px;height:28px;font-size:14px}
+  .l3{font-size:11px;gap:6px}
+  select.mini{font-size:12px;padding:5px 7px;max-width:160px}
+  .pbtn,.tabs button,.vswitch button,.oriseg button{font-size:12.5px;padding:9px 12px}
+  .pbtn.sm{padding:6px 9px}
+  .altbtn{font-size:11.5px;padding:5px 8px}
+  .altopt input,#mNever{width:18px;height:18px}
+  .conf .item{font-size:12.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -372,13 +390,16 @@ header.top>.orirow{grid-column:1/-1;grid-row:3}
   <p><b>M2 — 40 crédits, deux blocs qui ne se mélangent pas.</b> <b>24 crédits</b> = trois cours sur les quatre de ton orientation. <b>16 crédits</b> = deux cours de 8 pris parmi les autres orientations (pratique avancée exclue) et les options transversales (analyse criminelle opérationnelle, causes d’incendie, expertise en écritures) — avec <b>au moins 8 crédits dans une des deux autres orientations</b>. C’est la règle d’interdisciplinarité du plan : un étudiant en Num peut donc compter Profilage des stupéfiants (CC) dans ce bloc.</p>
   <p><b>M3 — 12 crédits</b>, note de 4.0 minimum à chaque évaluation. La liste dépend de l’orientation, et certains cours figurent dans deux listes (Analyse de données, Criminalité informatique, Imagerie, Datation, Traitement statistique).</p>
   <p><b>M4 — mémoire, 30 crédits</b>, au printemps de la 2<sup>e</sup> année.</p>
-  <p><b>Semestres.</b> A1 = automne 1<sup>re</sup> année, P1 = printemps 1<sup>re</sup> année, A2 et P2 pour la 2<sup>e</sup> année. Chaque cours ne peut être placé que dans un semestre de la saison où le plan le donne : un cours d’automne en A1 ou A2, un cours de printemps en P1 ou P2, un cours annuel dans les quatre. L’année 1 ou 2 reste libre ; seuls Cas complexes, Causes d’incendie, Expertise en écritures, Malware, Network &amp; Cloud, Information security et le mémoire sont annoncés en 2<sup>e</sup> année par le plan. Les cours obligatoires sont fixés par l’outil : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2 ; les Conférences restent libres entre les quatre semestres.</p>
-  <p><b>Non donné en 2026-2027 :</b> Datation et chronologie, COIL, Network and Cloud Forensic, Psychologie sociale, Penetration of Web Sites, les pratiques avancées d’identification physique et de criminalistique chimique, Epistémologie, Protein MS. <b>Droit pénal informatique</b> n’est donné qu’au printemps 2028.</p>
+  <p><b>Semestres.</b> A1 = automne 1<sup>re</sup> année, P1 = printemps 1<sup>re</sup> année, A2 et P2 pour la 2<sup>e</sup> année. Chaque cours ne peut être placé que dans un semestre de la saison où le plan le donne : un cours d’automne en A1 ou A2, un cours de printemps en P1 ou P2, un cours annuel dans les quatre. L’année 1 ou 2 reste libre ; seuls Cas complexes, Causes d’incendie, Expertise en écritures, Malware, Network &amp; Cloud, Information security et le mémoire sont annoncés en 2<sup>e</sup> année par le plan. Les cours obligatoires sont fixés par l’outil : Interprétation en A1, Expertises et mandats en P1, Cas complexes en A2 ; les Conférences restent libres entre les quatre semestres. <b>Conférences et séminaires</b> est annuel (séances réparties sur les deux années) : son crédit compte une seule fois, dans le semestre où tu le places.</p>
+  <p><b>Non donné en 2026-2027 :</b> Datation et chronologie, COIL, Network and Cloud Forensic, Psychologie sociale. <b>Coordination scène de crime</b> et <b>Systèmes d’exploitation (BFH)</b> figurent au plan mais n’apparaissent dans aucune grille horaire publiée. <b>Droit pénal informatique</b> n’est donné qu’au printemps 2028.</p>
   <p><b>Sources primaires.</b></p>
   <ul>
     <li><a href="https://www.unil.ch/files/live/sites/esc/files/2_ecole/2_2_cadre_legal/plans_etudes/2026_plan_msc_sf.pdf" target="_blank" rel="noopener">Plan d’études MSc SF 2026-2027 (PDF, ESC-UNIL)</a> — structure des modules, crédits et semestres des trois orientations.</li>
     <li>Grilles horaires officielles 2026-2027 (<code>applicationspub.unil.ch</code>), une par orientation : <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=10&amp;etape_33622=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33622&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">criminalistique chimique (étape 33622)</a> · <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=9&amp;etape_33621=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33621&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">identification physique (étape 33621)</a> · <a href="https://applicationspub.unil.ch/interpub/noauth/php/Ud/agenda.php?x=8&amp;y=9&amp;etape_33623=24.12.2026&amp;v_ueid=19&amp;v_semposselected=-1&amp;v_langue=fr&amp;v_etapeid1=33623&amp;v_date=24.12.2026&amp;v_complet=1" target="_blank" rel="noopener">investigation et identification numériques (étape 33623)</a>.</li>
     <li>Dépouillement du 11.12.2026 : grille de l’étape 33623 (Num), 743 séances du 14.09.2026 au 04.06.2027.</li>
+    <li>Grilles horaires hebdomadaires ESC (avec cours BFH et EPFL) : <a href="https://www.unil.ch/files/live/sites/esc/files/6_ressources/6_1_espaces/6_1_1_espace_etudiants/Automne_MScSF_NUM.pdf" target="_blank" rel="noopener">automne 2026 — MScSF Num</a> · <a href="https://www.unil.ch/files/live/sites/esc/files/6_ressources/6_1_espaces/6_1_1_espace_etudiants/Printemps_MScSF_NUM.pdf" target="_blank" rel="noopener">printemps 2027 — MScSF Num</a> · page <a href="https://www.unil.ch/esc/fr/home/ressources/espaces/espace-etudiant-e/horaires.html" target="_blank" rel="noopener">Horaires ESC</a>.</li>
+    <li>Horaires EPFL 2026-2027 (semaine de référence) : <a href="https://edu.epfl.ch/coursebook/fr/chimie-des-denrees-alimentaires-ENG-433" target="_blank" rel="noopener">Chimie des denrées alimentaires ENG-433</a> · <a href="https://edu.epfl.ch/coursebook/en/media-security-EE-552" target="_blank" rel="noopener">Media security EE-552</a> · <a href="https://edu.epfl.ch/coursebook/fr/protein-mass-spectrometry-and-proteomics-CH-419" target="_blank" rel="noopener">Protein mass spectrometry and proteomics CH-419</a>.</li>
+    <li>Cours BFH-TI : grilles horaires ESC ci-dessus (automne 2026 et printemps 2027) · <a href="https://www.benoist.ch/SoftSec/" target="_blank" rel="noopener">Web Security BTI-4203 (E. Benoist)</a> · <a href="https://www.bfh.ch/dam/jcr:fcaf14e1-e18e-4edf-89ec-8d0e15989c21/studienplan-vollzeit-bsc-informatik.pdf" target="_blank" rel="noopener">plan d’études BSc Informatik BFH</a>.</li>
   </ul>
   <p><b>Horaires.</b> Pour la cuvée 2026-2027, le schéma hebdomadaire est réel. Pour les années suivantes il n’est pas publié : l’outil reconduit le même jour, la même heure et la même salle, ce qui reste une hypothèse de travail à recontrôler chaque septembre. <b>Version décembre 2026</b> : ne pas s’appuyer sur ces horaires pour 2027-2028 sans vérifier les grilles officielles.</p>
 </details>
@@ -415,7 +436,7 @@ const DATA=[
  slots:[["mar","08:00","12:00","C/TP","Amphipôle/279"],["mar","13:00","17:00","C/TP","Amphipôle/279"]],annee:1},
 {id:"amsa",n:"Investigation numérique : appareils mobiles et smartphone apps",s:"Appareils mobiles",e:8,t:"Bollé / Polewczyk",ev:"Valid. + ENEP",m2:["num"],pool:0,pa:0,m3:[],saison:["A"],
  slots:[["mer","08:00","12:00","C/TP","Amphipôle/146"],["mer","13:00","17:00","C/TP","Amphipôle/146"]],annee:1},
-{id:"conferences",n:"Conférences et séminaires",s:"Conférences",e:1,t:"Biedermann (coord.)",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["A","P"],
+{id:"conferences",n:"Conférences et séminaires",s:"Conférences",e:1,t:"Biedermann (coord.)",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["A","P"],annuel:1,
  slots:[["jeu","16:00","18:00","C/S","Génopode/C"]],note:"Annuel, à suivre en 1re et 2e année."},
 {id:"papillaires",n:"Identification des traces papillaires et de semelles",s:"Traces papillaires",e:8,t:"Eldridge",ev:"Valid. + écrit",m2:["id"],pool:0,pa:0,m3:[],saison:["A"],
  slots:[["mer","08:00","17:00","C/TP","Batochime/6209"]],annee:1},
@@ -426,7 +447,7 @@ const DATA=[
 {id:"stupefiants",n:"Profilage des stupéfiants",s:"Profilage stupéfiants",e:8,t:"Esseiva",ev:"Valid. + oral",m2:["cc"],pool:0,pa:0,m3:[],saison:["A"],
  slots:[["mer","08:00","12:00","C/TP","Amphipôle/279"],["mer","13:15","17:00","C/TP","Amphipôle/279"]],annee:1},
 {id:"denrees",n:"Chimie des denrées alimentaires (EPFL)",s:"Denrées alimentaires",e:3,t:"Richard",ev:"Examen",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
- slots:[["lun","08:15","10:00","C/TP","hors UNIL"]],note:"EPFL — modalités selon l’institution."},
+ slots:[["lun","08:00","10:00","C","EPFL · MXF1"]],note:"EPFL — cours ENG-433, salle MXF1 (semaine de référence EPFL 2026-2027). 2 crédits EPFL, comptés 3 dans le plan UNIL."},
 {id:"toxicologie",n:"Toxicologie analytique et dopage",s:"Toxicologie",e:3,t:"Augsburger",ev:"Oral",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
  slots:[["lun","14:15","16:00","C","Amphipôle/210"]],annee:1},
 {id:"biometrics",n:"Biometrics",s:"Biometrics",e:3,t:"Marcel",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["A"],
@@ -465,7 +486,7 @@ const DATA=[
  slots:[["mar","13:00","15:00","TP","Amphipôle/279"]],
  note:"Seul le TP du mardi 13h-15h est donné pour les étudiants en science forensique. La séance du lundi 10h-12h est annoncée côté criminologie — à confirmer.",annee:1},
 {id:"media",n:"Media security (EPFL)",s:"Media security",e:6,t:"Ebrahimi",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],
- slots:[["lun","12:15","15:00","C","hors UNIL"]],note:"EPFL — modalités selon l’institution."},
+ slots:[["mer","08:00","10:00","C","EPFL · BC01"],["mer","10:00","11:00","C/TP","EPFL · BC01"]],note:"EPFL — cours EE-552, salle BC01 : cours mer. 8h-10h, exercices mer. 10h-11h (semaine de référence EPFL 2026-2027)."},
 {id:"imagerie",n:"Imagerie forensique avancée",s:"Imagerie forensique",e:4,t:"Voisard / Daudigny",ev:"Valid. notée",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["P"],
  slots:[["mar","10:00","12:00","C","Batochime/6209"],["mar","13:00","17:00","TP","Batochime/6209"]]},
 {id:"criminfo",n:"Criminalité informatique et cybercriminalité : études de cas",s:"Cybercriminalité (cas)",e:3,t:"Nicolet / Müller",ev:"Oral",m2:[],pool:0,pa:0,m3:["id","num"],saison:["P"],
@@ -479,12 +500,13 @@ const DATA=[
 
 /* ---------- HORS GRILLE ---------- */
 {id:"coordsdc",n:"Coordination scène de crime",s:"Coordination scène de crime",e:2,t:"Delémont",ev:"Validations",m2:[],pool:0,pa:0,m3:[],saison:["P"],off:1,
- slots:[],note:"Au plan d’études mais absente de la grille 2026‑27 (Delémont) — à confirmer."},
-{id:"bfhalgo",n:"Bases de l’informatique, programmation C et assembleur (BFH‑TI)",s:"Programmation C (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],off:1,
- slots:[],note:"Cours externe BFH, absent de la grille UNIL.",annee:1},
-{id:"bfhos",n:"Systèmes d’exploitation (BFH‑TI)",s:"Systèmes d’exploitation (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],off:1,
- slots:[],note:"Cours externe BFH, absent de la grille UNIL.",annee:1},
-{id:"network",n:"Network and Cloud Forensic",s:"Network & Cloud",e:5,t:"G. Souvignet",ev:"Écrit",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],off:1,
+ slots:[],note:"Au plan d’études au printemps, mais absent des grilles horaires ESC 2026-2027 (y compris Tracologie) — horaire à confirmer."},
+{id:"bfhalgo",n:"Bases de l’informatique, programmation C et assembleur (BFH‑TI)",s:"Programmation C (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[["lun","10:00","12:00","C/TP","BFH Bienne · SIPBB S240"],["mar","16:00","18:00","C/TP","en ligne · MS Teams"]],
+ note:"BFH-TI, cours semestriel : lundi 10h-12h à la BFH Bienne (SIPBB, salle S240), mardi 16h-18h en ligne via MS Teams (grille horaire UNIL automne 2026).",annee:1},
+{id:"bfhos",n:"Systèmes d’exploitation (BFH‑TI)",s:"Systèmes d’exploitation (BFH)",e:4,t:"BFH‑TI",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["P"],
+ slots:[],off:1,note:"Cours externe BFH-TI : au plan d’études au printemps, mais absent de la grille horaire UNIL 2026-2027 — horaire BFH à confirmer.",annee:1},
+{id:"network",n:"Network and Cloud Forensic",s:"Network & Cloud",e:5,t:"G. Souvignet",ev:"Écrit",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],off:1,nodisp:1,
  slots:[],note:"Non donné en 2026‑2027 (congé scientifique).",annee:2},
 {id:"policing",n:"Policing",s:"Policing",e:3,t:"Ribaux",ev:"Oral",m2:[],pool:0,pa:0,m3:[],saison:["P"],
  slots:[["mar","10:00","12:00","C","Cubotron/I"]]},
@@ -508,21 +530,28 @@ const DATA=[
 {id:"psychopatho",n:"Psychopathologie des déviances",s:"Psychopathologie",e:3,t:"Delacrausaz",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["P"],
  slots:[["mar","08:15","10:00","C","Géopolis/1612"]]},
 {id:"psychosoc",n:"Psychologie sociale : théorie",s:"Psychologie sociale",e:6,t:"Staerklé",ev:"Examen",m2:[],pool:0,pa:0,m3:[],saison:["P"],
- slots:[],off:true,note:"Non donné en 2026-2027."},
+ slots:[],off:true,nodisp:1,note:"Non donné en 2026-2027 (enseigné une année sur deux ; en 2026-2027 c’est le cours de la Pre Sarrasin)."},
 {id:"coil",n:"Chemical Criminalistics of Unusual Traces (COIL)",s:"COIL",e:2,t:"Massonnet",ev:"Projet + oral",m2:[],pool:0,pa:0,m3:["cc"],saison:["A"],
- slots:[],off:true,note:"Non donné en 2026-2027 (congé scientifique)."},
+ slots:[],off:true,nodisp:1,note:"Non donné en 2026-2027 (congé scientifique)."},
 {id:"datation",n:"Datation et chronologie",s:"Datation",e:3,t:"Weyermann",ev:"Validations",m2:[],pool:0,pa:0,m3:["id","cc"],saison:["A"],
- slots:[],off:true,note:"Non donné en 2026-2027 (congé scientifique)."},
+ slots:[],off:true,nodisp:1,note:"Non donné en 2026-2027 (congé scientifique)."},
+{id:"introcyber",n:"Introduction au Cybercrime",s:"Intro au Cybercrime",e:3,t:"B. Nikkel",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
+ slots:[["jeu","16:00","19:00","C","BFH Bienne · Rolex N522"]],
+ note:"BFH-TI, cours spécialisé numérique : jeudi 16h-19h à la BFH Bienne, bâtiment Rolex N522 (grille horaire UNIL automne 2026). Correspond à l’option « Autres cours spécialisés en investigation numérique » (3 ECTS) du plan — à confirmer."},
 {id:"pentest",n:"Penetration of Web Sites",s:"Penetration web",e:3,t:"Benoist",ev:"Examen",m2:[],pool:0,pa:0,m3:["num"],saison:["A"],
- slots:[],off:true,note:"BTI4203, non donné en 2026-2027."},
+ slots:[["ven","09:00","11:00","C/TP","BFH Bienne · Rolex N321"]],
+ note:"BFH-TI (BTI-4203), cours spécialisé numérique : vendredi 9h-11h à la BFH Bienne, bâtiment Rolex N321 (grille horaire UNIL automne 2026). Le site de l’enseignant indique le module BTI-4203 le vendredi 8h20-11h55."},
 {id:"pravail",n:"Pratique avancée en identification physique",s:"Pratique avancée ID phys.",e:8,t:"Taroni / Biedermann",ev:"VCN",m2:["id"],pool:0,pa:1,m3:[],saison:["P"],annee:1,
- slots:[],off:1,note:"Absente de la grille 2026-2027 (étape 33623) — horaire à confirmer."},
+ slots:[["ven","08:00","12:00","TP","BCH REISS"],["ven","14:00","18:00","TP","BCH REISS"]],
+ note:"8 h de TP par semaine : vendredi 8h-12h et 14h-18h, BCH REISS (grille horaire UNIL printemps 2027)."},
 {id:"pravacc",n:"Pratique avancée en criminalistique chimique",s:"Pratique avancée CC",e:8,t:"Divers",ev:"Validations",m2:["cc"],pool:0,pa:1,m3:[],saison:["P"],annee:1,
- slots:[],off:1,note:"Absente de la grille 2026-2027 (étape 33623) — horaire à confirmer."},
+ slots:[["jeu","08:00","12:00","TP","BCH REISS · POL 275"],["jeu","14:00","18:00","TP","BCH REISS · POL 275"]],
+ note:"8 h de TP par semaine : jeudi 8h-12h et 14h-18h, BCH REISS / POL 275 (grille horaire UNIL printemps 2027)."},
 {id:"epistemologie",n:"Épistémologie, crime et criminologie",s:"Épistémologie",e:3,t:"Baume",ev:"Écrit",m2:[],pool:0,pa:0,m3:["id"],saison:["P"],
- slots:[],off:1,note:"Cours de criminologie — absent de la grille de cette étape."},
+ slots:[["ven","15:00","17:00","C","POL 210"]],
+ note:"Cours de l’école de droit (criminologie) : vendredi 15h-17h, POL 210 (grille horaire UNIL printemps 2027)."},
 {id:"proteinms",n:"Protein mass spectrometry and proteomics (EPFL)",s:"Protein MS (EPFL)",e:3,t:"Dayon",ev:"Examen",m2:[],pool:0,pa:0,m3:["cc"],saison:["P"],
- slots:[],off:1,note:"EPFL — modalités selon l’institution."},
+ slots:[["lun","12:00","14:00","C","EPFL · CHB330"]],note:"EPFL — cours CH-419, salle CHB330 (semaine de référence EPFL 2026-2027). 2 crédits EPFL, comptés 3 dans le plan UNIL."},
 {id:"memoire",n:"Mémoire de master",s:"Mémoire",e:30,t:"—",ev:"Écrit + défense orale",m2:[],pool:0,pa:0,m3:[],saison:["P"],annee:2,
  slots:[]}
 ];
@@ -722,7 +751,7 @@ function row(c){
         <button data-rk="c" data-id="${c.id}" class="${r==="c"?"on c":""}" title="Je l’écarte">✕</button>
       </span>
     </div>
-    <div class="l3"><span>${c.t} · ${c.ev}${c.off?" · hors grille":""}</span>${tSel}${modSel}</div>
+    <div class="l3"><span>${c.t} · ${c.ev}${c.nodisp?" · non donné 2026-2027":(c.off?" · hors grille":"")}${c.annuel?" · annuel":""}</span>${tSel}${modSel}</div>
   </div>`;
 }
 function setOri(o){
@@ -848,7 +877,7 @@ const DAYS=["lun","mar","mer","jeu","ven"];
 const toMin=t=>{const a=t.split(":");return +a[0]*60+ +a[1];};
 const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 function conflicts(){
-  const out=[];
+  const groups=new Map();
   TERMS.forEach(t=>{
     DAYS.forEach(d=>{
       const blocks=[];
@@ -857,9 +886,27 @@ function conflicts(){
       for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){
         const A=blocks[i],B=blocks[j];if(A.c.id===B.c.id)continue;
         const s=Math.max(toMin(A.s[1]),toMin(B.s[1])),e=Math.min(toMin(A.s[2]),toMin(B.s[2]));
-        if(e>s)out.push({t,d,a:A.c,b:B.c,s,e,soft:!(isOk(A.c.id)&&isOk(B.c.id))});
+        if(e>s){
+          const key=t+"|"+d+"|"+[A.c.id,B.c.id].sort().join("|");
+          let g=groups.get(key);
+          if(!g){g={t,d,a:A.c,b:B.c,iv:[],soft:!(isOk(A.c.id)&&isOk(B.c.id))};groups.set(key,g);}
+          g.iv.push([s,e]);
+          if(!(isOk(A.c.id)&&isOk(B.c.id)))g.soft=true;
+        }
       }
     });
+  });
+  /* Fusionne les plages contiguës d’un même couple de cours (ex. 8-10 + 10-11 → 8-11). */
+  const out=[];
+  groups.forEach(g=>{
+    g.iv.sort((p,q)=>p[0]-q[0]);
+    const merged=[];
+    g.iv.forEach(iv=>{
+      const last=merged[merged.length-1];
+      if(last&&iv[0]<=last[1])last[1]=Math.max(last[1],iv[1]);
+      else merged.push([iv[0],iv[1]]);
+    });
+    merged.forEach(([s,e])=>out.push({t:g.t,d:g.d,a:g.a,b:g.b,s,e,soft:g.soft}));
   });
   return out;
 }
@@ -910,15 +957,18 @@ function buildCal(term,compact){
       const n=b.lanes||1,w=100/n;
       const left=n>1?`calc(${b.lane*w}% + 1px)`:"0",width=n>1?`calc(${w}% - 2px)`:"100%";
       cells+=`<div class="${cls}" style="top:${top}%;height:${hgt}%;left:${left};width:${width}"
-        title="${b.c.n} · ${b.s[3]} · ${b.s[4]}${isMaybe(b.c.id)?" · (hésitation)":""}">
-        <b>${dispName(b.c)}</b>${compact?"":`<span>${b.s[1]}–${b.s[2]}</span>${hgt>9?`<em>${b.s[4]}</em>`:""}`}
+        title="${b.c.n} · ${b.s[3]} · ${b.s[4]}${b.c.annuel?" · annuel (1 ECTS)":""}${isMaybe(b.c.id)?" · (hésitation)":""}">
+        <b>${dispName(b.c)}</b>${compact?"":`<span>${b.s[1]}–${b.s[2]}${b.c.annuel?" · annuel":""}</span>${hgt>9?`<em>${b.s[4]}</em>`:""}`}
         ${hard[b.c.id]?'<span class="tagc"></span>':soft[b.c.id]?'<span class="tagc soft"></span>':""}</div>`;
     });
     body+=`<div class="col">${cells}</div>`;
   });
-  const noslot=DATA.filter(c=>inPlay(c.id)&&termOf(c)===term&&(!c.slots||!c.slots.length));
-  const ns=noslot.length?`<div class="noslot"><b>Sans horaire — pris en compte, aucune heure prévue ou confirmée</b>`+
-    noslot.map(c=>`<span title="${String(c.n).replace(/"/g,"&quot;")}">${dispName(c)} <i>${c.e} cr.</i></span>`).join(" · ")+`</div>`:"";
+  const nos=DATA.filter(c=>inPlay(c.id)&&termOf(c)===term&&(!c.slots||!c.slots.length));
+  const fmtN=c=>`<span title="${String(c.n).replace(/"/g,"&quot;")}">${dispName(c)} <i>${c.e} cr.</i></span>`;
+  let ns="";
+  const nd=nos.filter(c=>c.nodisp),nc=nos.filter(c=>!c.nodisp);
+  if(nd.length)ns+=`<div class="noslot nodisp"><b>Non donné en 2026-2027 — aucun horaire</b>${nd.map(fmtN).join(" · ")}</div>`;
+  if(nc.length)ns+=`<div class="noslot"><b>Sans horaire — pris en compte, aucune heure prévue ou confirmée</b>${nc.map(fmtN).join(" · ")}</div>`;
   return `<div class="cal-head">${head}</div><div class="cal-body">${body}</div>${ns}`;
 }
 /* ---------- alternatives de cours ---------- */
@@ -963,6 +1013,25 @@ function applyAlt(fromId,toId,t2){
   if(m)state.mod[toId]=m;
   save();render();
 }
+/* Déplacer un cours vers un autre semestre autorisé, sans créer de conflit. */
+function findMoves(X,other,t){
+  const out=[];
+  termsFor(X).forEach(t2=>{
+    if(t2===t)return;
+    let ok=true;
+    DATA.forEach(Z=>{
+      if(!ok||Z.id===X.id||Z.id===other.id||!inPlay(Z.id)||termOf(Z)!==t2)return;
+      if(slotClash(X,Z))ok=false;
+    });
+    if(ok)out.push(t2);
+  });
+  return out;
+}
+function applyMove(id,t2){
+  const X=BYID[id];
+  if(!X||termsFor(X).indexOf(t2)<0)return;
+  state.term[id]=t2;save();render();
+}
 function initAlts(){
   const el=document.getElementById("altChk");
   if(!el)return;
@@ -990,10 +1059,16 @@ function renderCal(){
       let alts="";
       if(state.alts){
         const rows=[[x.a,x.b],[x.b,x.a]].map(([X,O])=>{
-          const cand=findAlts(X,O,x.t);
-          if(!cand.length)return `<div class="altline none"><span class="altlab">Remplacer ${dispName(X)} :</span> aucune alternative compatible (même module, même crédit, sans nouveau conflit).</div>`;
-          const btns=cand.slice(0,5).map(al=>`<button class="altbtn" data-from="${X.id}" data-to="${al.y.id}" data-term="${al.t2}" title="Remplacer ${escAttr(dispName(X))} par ${escAttr(dispName(al.y))} en ${al.t2}">${dispName(al.y)} <i>${TERMSHORT[al.t2]}</i></button>`).join("");
-          return `<div class="altline"><span class="altlab">Remplacer ${dispName(X)} :</span> ${btns}${cand.length>5?`<span class="altmore">+${cand.length-5} autre${cand.length-5>1?"s":""}</span>`:""}</div>`;
+          const moves=findMoves(X,O,x.t),cand=findAlts(X,O,x.t);
+          const parts=[];
+          if(moves.length)parts.push(`<div class="altline"><span class="altlab">Déplacer ${dispName(X)} :</span> `+
+            moves.map(t2=>`<button class="altbtn" data-move="${X.id}" data-term="${t2}" title="Déplacer ${escAttr(dispName(X))} en ${t2}">${TERMSHORT[t2]}</button>`).join("")+`</div>`);
+          if(cand.length){
+            const btns=cand.slice(0,5).map(al=>`<button class="altbtn" data-from="${X.id}" data-to="${al.y.id}" data-term="${al.t2}" title="Remplacer ${escAttr(dispName(X))} par ${escAttr(dispName(al.y))} en ${al.t2}">${dispName(al.y)} <i>${TERMSHORT[al.t2]}</i></button>`).join("");
+            parts.push(`<div class="altline"><span class="altlab">Remplacer ${dispName(X)} :</span> ${btns}${cand.length>5?`<span class="altmore">+${cand.length-5} autre${cand.length-5>1?"s":""}</span>`:""}</div>`);
+          }
+          if(!parts.length)parts.push(`<div class="altline none"><span class="altlab">${dispName(X)} :</span> ni déplacement ni remplacement compatible (même module, même crédit, sans nouveau conflit).</div>`);
+          return parts.join("");
         }).join("");
         alts=`<div class="alts">${rows}</div>`;
       }
@@ -1003,6 +1078,7 @@ function renderCal(){
         </div>`;
     }).join("");
     list.querySelectorAll("button[data-from]").forEach(b=>b.onclick=()=>applyAlt(b.dataset.from,b.dataset.to,b.dataset.term));
+    list.querySelectorAll("button[data-move]").forEach(b=>b.onclick=()=>applyMove(b.dataset.move,b.dataset.term));
   }
   document.getElementById("legend").innerHTML=
     [["m1","M1 · tronc commun"],["m2","M2 · orientation"],["m3","M3 · complémentaires"]]
